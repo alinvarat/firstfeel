@@ -65,7 +65,7 @@
   /* owner contacts from FF_CONFIG */
   const ids = { line: ['LINE', CFG.line], email: ['อีเมล', CFG.email && 'mailto:' + CFG.email] };
   document.querySelectorAll('[data-id]').forEach((el) => { const [label, url] = ids[el.dataset.id] || []; if (!url) return; const a = document.createElement('a'); a.href = url; a.textContent = el.dataset.id === 'email' ? CFG.email : 'กดเพื่อทัก @494dekfl'; a.dataset.chat = el.dataset.id; if (el.dataset.id === 'line') { a.target = '_blank'; a.rel = 'noopener'; } el.textContent = label + ': '; el.appendChild(a); });
-  document.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; if (a.dataset.chat) track('Chat click', { channel: a.dataset.chat }); else if (a.getAttribute('href') === '#demo') track('Demo CTA'); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; if (a.dataset.chat) track('Chat click', { channel: a.dataset.chat }); else if ((a.getAttribute('href') || '').indexOf('contact.html#demo') >= 0) track('Demo CTA'); });
 
   /* ambient sound, synthesized: wind + birds */
   let ctx = null, master = null;
@@ -106,5 +106,39 @@
       const sel = () => { const r = document.createRange(); r.selectNodeContents(txt); const w = getSelection(); w.removeAllRanges(); w.addRange(r); ok.textContent = 'เลือกข้อความไว้แล้ว กดคัดลอกเองได้'; };
       try { navigator.clipboard.writeText(txt.textContent).then(() => { ok.textContent = 'คัดลอกแล้ว'; track('Lead copied'); }, sel); } catch (_) { sel(); }
     });
+  }
+})();
+
+/* ---- page behaviours: sticky story, tabs, subnav highlight, reveal ---- */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = (cb, opt) => ('IntersectionObserver' in window ? new IntersectionObserver(cb, opt) : null);
+  /* story: panel follows the step in the middle of the screen */
+  const steps = [...document.querySelectorAll('.step')], slides = [...document.querySelectorAll('.slide')];
+  if (steps.length) {
+    const on = (i) => { steps.forEach((s, j) => s.classList.toggle('is-on', j === i)); slides.forEach((s, j) => s.classList.toggle('is-on', j === i)); };
+    on(0);
+    const o = io((en) => en.forEach((e) => { if (e.isIntersecting) on(+e.target.dataset.i); }), { rootMargin: '-45% 0px -45% 0px' });
+    if (o) steps.forEach((s) => o.observe(s)); else steps.forEach((s) => s.classList.add('is-on'));
+  }
+  /* tabs: all panels stay readable without scripting */
+  document.querySelectorAll('[data-tabs]').forEach((box) => {
+    const tabs = [...box.querySelectorAll('[role=tab]')], panels = [...box.querySelectorAll('[role=tabpanel]')];
+    const sel = (i) => { tabs.forEach((t, j) => t.setAttribute('aria-selected', String(j === i))); panels.forEach((p, j) => { if (j === i) p.removeAttribute('hidden-tab'); else p.setAttribute('hidden-tab', ''); }); };
+    tabs.forEach((t, i) => { t.addEventListener('click', () => sel(i)); t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { sel((i + 1) % tabs.length); tabs[(i + 1) % tabs.length].focus(); } if (e.key === 'ArrowLeft') { sel((i + tabs.length - 1) % tabs.length); tabs[(i + tabs.length - 1) % tabs.length].focus(); } }); });
+    sel(0);
+  });
+  /* subnav highlight */
+  const links = [...document.querySelectorAll('.subnav__links a')];
+  if (links.length) {
+    const map = new Map(links.map((a) => [document.querySelector(a.getAttribute('href')), a]));
+    const o = io((en) => en.forEach((e) => { const a = map.get(e.target); if (a && e.isIntersecting) { links.forEach((l) => l.classList.toggle('is-on', l === a)); } }), { rootMargin: '-40% 0px -55% 0px' });
+    if (o) map.forEach((_, sec) => sec && o.observe(sec));
+  }
+  /* reveal */
+  if (!reduce) {
+    const els = document.querySelectorAll('.statement p, .bento .t, .numeral .container > *, .truth__cols > div, .next article, .cards > *, .foot__grid > div');
+    const o = io((en) => en.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); o.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    if (o) els.forEach((el) => { el.classList.add('rv'); o.observe(el); });
   }
 })();
