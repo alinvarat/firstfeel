@@ -386,10 +386,10 @@ h1, h2, h3, .lede, .lead, .statement p, .step p, .t p, .work__t small, .list2 sp
 /* ---- v6: glass banner + simple sections ---- */
 .banner { padding-block: var(--space-xl) var(--section-gap-s); }
 .banner__v .viewer__frame { aspect-ratio: auto; height: clamp(480px, 78vh, 720px); border-radius: 24px; }
-.banner__glass { position: absolute; z-index: 4; left: var(--space-xl); bottom: var(--space-xl); max-width: 580px; padding: var(--space-lg) var(--space-xl); border-radius: 20px; display: grid; gap: var(--space-sm); background: var(--color-glass); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); border: 1px solid var(--color-glass-edge); color: var(--color-on-glass); pointer-events: none; }
+.banner__glass { position: absolute; z-index: 4; left: var(--space-xl); bottom: var(--space-xl); max-width: 460px; padding: var(--space-md) var(--space-lg); border-radius: 20px; display: grid; gap: var(--space-sm); background: var(--color-glass); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); border: 1px solid var(--color-glass-edge); color: var(--color-on-glass); pointer-events: none; }
 .banner__glass .actions { pointer-events: auto; }
-.banner__glass h1 { font-size: clamp(1.9rem, 3.2vw, 3rem); color: var(--color-on-glass); text-shadow: var(--text-lift); max-width: none; }
-.banner__glass .lede { color: var(--color-on-glass-2); text-shadow: var(--text-lift); font-size: var(--text-md); max-width: 46ch; }
+.banner__glass h1 { font-size: clamp(1.35rem, 2.1vw, 1.9rem); color: var(--color-on-glass); text-shadow: var(--text-lift); max-width: none; }
+.banner__glass .lede { color: var(--color-on-glass-2); text-shadow: var(--text-lift); font-size: var(--text-sm); max-width: 46ch; }
 .btn--glass { background: var(--color-glass); border-color: var(--color-glass-edge); color: var(--color-on-glass); }
 .btn--glass:hover { background: var(--color-glass-edge); }
 .banner .viewer__hint { top: var(--space-lg); bottom: auto; left: var(--space-lg); }
@@ -531,3 +531,7 @@ body[data-side="cust"] .try__o, body[data-side="owner"] .try__c { display: none;
   .try__o { display: block; position: sticky; top: 90px; }
 }
 .app, .app__tabs button, .app__pane { scroll-margin-top: 100px; }
+.wtabs, .app__tabs { flex-wrap: wrap; overflow-x: visible; }
+.wtabs button { min-height: 44px; padding: 0 var(--space-md); }
+.app__tabs button { padding: 0 var(--space-md); }
+@media (max-width: 40rem) { table { min-width: 0; } th, td { padding: var(--space-sm) var(--space-xs); font-size: .82rem; } }
