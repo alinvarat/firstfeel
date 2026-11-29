@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ลองใช้ระบบ</title>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="ทดลองใช้ระบบหน้าบ้านและหลังบ้านพร้อมกัน ส่งข้อความในฝั่งลูกค้า แล้วดูฝั่งเจ้าของรับข้อความ ตัวเลข และปฏิทิน">
+<meta property="og:title" content="ลองใช้ระบบ"><meta property="og:description" content="ทดลองใช้ระบบหน้าบ้านและหลังบ้านพร้อมกัน ส่งข้อความในฝั่งลูกค้า แล้วดูฝั่งเจ้าของรับข้อความ ตัวเลข และปฏิทิน">
+<link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');
+/* ตั้งค่าของเจ้าของ: แก้ที่นี่ที่เดียว ค่าว่าง = ยังไม่เปิดใช้ */
+window.FF_CONFIG = { line: 'https://line.me/R/ti/p/@494dekfl', messenger: '', email: 'firstfeel.official@gmail.com', stats: '' };
+/* ราคาแพ็กเกจ: ใส่ข้อความราคาที่นี่ เช่น 'เริ่มต้น 0,000 บาท' ค่าว่าง = แสดง ราคาตามใบเสนอ */
+window.FF_PRICES = { front_basic: '490 บาท/เดือน · ตั้งต้น 3,000 บาท', front_full: '690 บาท/เดือน · ตั้งต้น 5,000 บาท', back: 'เพิ่ม 990 บาท/เดือน · ตั้งต้น 4,000 บาท', partner: '' };</script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header class="nav">
+  <div class="container nav__in">
+    <a class="brand" href="index.html" aria-label="First Feel สัมผัสก่อนไป หน้าแรก"><img src="assets/logo-icon.svg" alt="" width="36" height="36"><span class="brand__t"><b>First Feel</b><small>สัมผัสก่อนไป</small></span></a>
+    <nav class="nav__links" aria-label="เมนูหลัก"><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a><a href="backend.html">หลังบ้านที่คุณใช้</a><a href="try.html" aria-current="page">ลองใช้ระบบ</a><a href="services.html">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อ</a></nav>
+    <a class="btn btn--primary btn--sm" href="contact.html#form">ขอตัวอย่างฟรี</a>
+  </div>
+</header>
+<main id="main">
+<section class="pagehead"><div class="container"><h1>ลองใช้ระบบ</h1><p class="lede">ฝั่งซ้ายคือสิ่งที่ลูกค้าเห็น ฝั่งขวาคือสิ่งที่คุณใช้ ลองส่งข้อความจากฝั่งลูกค้า แล้วดูฝั่งเจ้าของ ข้อมูลเป็นของสมมติ ไม่ถูกเก็บ</p></div></section>
+<section class="sec try" id="try"><div class="container"><div class="trytabs" role="tablist" aria-label="เลือกฝั่ง"><button type="button" role="tab" aria-selected="true" data-side="cust">ฝั่งลูกค้า</button><button type="button" role="tab" aria-selected="false" data-side="owner">ฝั่งเจ้าของ<i id="owner-dot" hidden></i></button></div><div class="try__grid"><section class="try__c" id="cust" aria-label="ฝั่งลูกค้า">
+  <h2 class="try__h"><span>ฝั่งลูกค้า</span> หน้าบ้านที่ลูกค้าเห็น</h2>
+  <div class="pv" id="cust-pv"><div class="pv__img"></div><h4 id="cv-h"></h4><p id="cv-p"></p><span class="pv__b" id="cv-b"></span></div>
+  <div class="wframe"><div class="wframe__screen"><iframe title="หน้าบ้านตัวอย่าง" src="sample-resort.html" allow="autoplay"></iframe></div></div>
+  <form class="cform" id="cust-form" novalidate>
+    <h3>ลองส่งข้อความเหมือนลูกค้า</h3>
+    <label>จุดที่สนใจ<select id="c-spot"><option>สระว่ายน้ำ</option><option>ห้องพักริมสวน</option><option>ระเบียงสวน</option></select></label>
+    <label>วันที่อยากเข้าพัก<select id="c-date"></select></label>
+    <label>ชื่อคุณ<input id="c-name" autocomplete="off" placeholder="เช่น คุณแพรว"></label>
+    <label>ข้อความ<textarea id="c-text" rows="3" placeholder="เช่น วันนี้ว่างไหมคะ"></textarea></label>
+    <button class="btn btn--primary" type="submit">ส่งข้อความถึงเจ้าของ</button>
+    <p id="cust-out" role="status"></p>
+  </form>
+</section><section class="try__o" aria-label="ฝั่งเจ้าของ"><h2 class="try__h"><span>ฝั่งเจ้าของ</span> หลังบ้านที่คุณใช้</h2><div class="app" id="app" data-app>
+  <div class="app__bar"><b>หลังบ้าน · ที่พักตัวอย่าง</b><span class="badge">ข้อมูลสมมติ กดเล่นได้</span></div>
+  <div class="app__tabs" role="tablist" aria-label="เมนูหลังบ้าน">
+    <button role="tab" type="button" aria-selected="true" data-tab="inbox">กล่องข้อความ <em id="ib-count">3</em></button>
+    <button role="tab" type="button" aria-selected="false" data-tab="stats">ตัวเลข</button>
+    <button role="tab" type="button" aria-selected="false" data-tab="cal">ปฏิทินห้อง</button>
+    <button role="tab" type="button" aria-selected="false" data-tab="edit">แก้หน้าบ้าน</button>
+    <button role="tab" type="button" aria-selected="false" data-tab="quote">ใบเสนอราคา</button>
+  </div>
+  <section class="app__pane" data-pane="inbox">
+    <ul class="ib" id="ib-list"></ul>
+    <div class="ib__view" id="ib-view"></div>
+  </section>
+  <section class="app__pane" data-pane="stats" hidden>
+    <div class="seg" role="group" aria-label="ช่วงเวลา"><button type="button" aria-pressed="false" data-r="7">7 วัน</button><button type="button" aria-pressed="true" data-r="14">14 วัน</button><button type="button" aria-pressed="false" data-r="30">30 วัน</button></div>
+    <div class="kpis" id="st-kpis"></div>
+    <div class="dash__cols"><div class="card"><h3>คนเปิดดูรายวัน</h3><div class="bars" id="st-bars"></div></div><div class="card"><h3>จุดที่ดูนานที่สุด</h3><ul class="rank" id="st-rank"></ul></div></div>
+    <p class="live"><i></i>คนที่ดูอยู่ตอนนี้ <b id="st-live">3</b> คน อัปเดตให้เห็นทันที ไม่ต้องรอสรุปรายเดือน</p>
+  </section>
+  <section class="app__pane" data-pane="cal" hidden>
+    <div class="seg" id="cal-rooms" role="group" aria-label="เลือกห้อง"></div>
+    <p class="app__hint">กดวันที่เพื่อเปลี่ยนสถานะ ว่าง → จองแล้ว → ปิดห้อง ใช้บันทึกเอง ไม่มีการรับเงินมัดจำผ่านระบบเรา</p>
+    <div class="cal" id="cal-grid"></div>
+    <p class="cal__sum" id="cal-sum"></p>
+  </section>
+  <section class="app__pane" data-pane="edit" hidden>
+    <div class="edit">
+      <div class="edit__f">
+        <label>หัวข้อ<input id="ed-h" value="รีสอร์ตริมสวน พักสบาย เงียบ"></label>
+        <label>คำอธิบาย<textarea id="ed-p" rows="3">ห้องพักใหม่ 8 ห้อง สระว่ายน้ำ และอาหารเช้า</textarea></label>
+        <label>ข้อความบนปุ่ม<input id="ed-b" value="ถามวันว่าง"></label>
+        <fieldset><legend>สีหลัก</legend><div class="sws" id="ed-c"></div></fieldset>
+        <p class="app__hint">แก้เองได้ทุกเมื่อ ไม่ต้องรอเรา หน้าจริงเปลี่ยนทันทีที่กดบันทึก</p>
+      </div>
+      <div class="edit__p" aria-label="ตัวอย่างหน้าบ้านที่ลูกค้าเห็น"><div class="pv" id="ed-pv"><div class="pv__img"></div><h4 id="pv-h"></h4><p id="pv-p"></p><span class="pv__b" id="pv-b"></span></div></div>
+    </div>
+  </section>
+  <section class="app__pane" data-pane="quote" hidden>
+    <div class="qt">
+      <div class="qt__f" id="qt-f"></div>
+      <div class="qt__paper" id="qt-paper" aria-live="polite"></div>
+    </div>
+    <p class="app__hint">ใส่รายการและราคา ใบเสนอราคาและใบเสร็จขึ้นให้ทันที ใช้ชื่อและโลโก้ของคุณ</p>
+  </section>
+  <div class="toast" id="toast" role="status" hidden></div>
+</div></section></div><p class="note">ข้อมูลในหน้านี้เป็นของสมมติและไม่ถูกเก็บ รีเฟรชแล้วกลับเป็นเหมือนเดิม ตอนใช้จริงข้อความจะเข้าระบบของคุณและเด้งเข้า LINE</p></div></section><section class="next" id="next"><div class="container">
+  <h2>ขั้นต่อไป</h2>
+  <div class="next__cols">
+    <article><h3>ขอตัวอย่างฟรี</h3><p>ส่งชื่อสถานที่มา เราทำตัวอย่างจากรูปของคุณให้ดูก่อน ไม่มีค่าใช้จ่าย</p><a class="btn btn--primary" href="contact.html#form">ขอตัวอย่างฟรี</a></article>
+    <article><h3>แชต LINE</h3><p>ถามราคาหรือขอดูตัวอย่างได้เลย แชตได้ทุกวัน ตลอด 24 ชั่วโมง</p><a class="btn btn--ghost" data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">แชต LINE @494dekfl</a></article>
+    <article><h3>โทรหรือส่งอีเมล</h3><p>094-796-1422 หรือ firstfeel.official@gmail.com</p><a class="btn btn--ghost" data-chat="phone" href="tel:0947961422">โทร 094-796-1422</a></article>
+  </div>
+</div></section>
+</main>
+<footer class="foot">
+  <div class="container">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="brand" href="index.html"><img src="assets/logo-icon.svg" alt="" width="40" height="40"><span class="brand__t"><b>First Feel</b><small>สัมผัสก่อนไป</small></span></a>
+        <p>ทำหน้าเว็บมือถือให้ลูกค้าได้สัมผัสที่พักและสถานที่จัดงานก่อนมาถึงจริง และรับทำระบบหลังบ้านให้เจ้าของจัดการการจองและข้อความ</p>
+      </div>
+      <div><h3>บริการ</h3><ul><li><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a></li><li><a href="backend.html">หลังบ้านที่คุณใช้</a></li><li><a href="services.html">แพ็กเกจและราคา</a></li></ul></div>
+      <div><h3>ตัวอย่างงาน</h3><ul><li><a href="sample-homestay.html">ที่พักเล็กและโฮมสเตย์</a></li><li><a href="sample-resort.html">รีสอร์ต</a></li><li><a href="sample-hotel.html">โรงแรม</a></li><li><a href="sample-wedding.html">สถานที่จัดงานแต่ง</a></li><li><a href="sample-cafe.html">คาเฟ่และร้านอาหาร</a></li><li><a href="works.html">ดูทั้งหมด</a></li></ul></div>
+      <div><h3>บริษัท</h3><ul><li><a href="about.html">เกี่ยวกับเรา</a></li><li><a href="contact.html#faq">คำถามที่เจอบ่อย</a></li><li><a href="privacy.html">ความเป็นส่วนตัว</a></li></ul></div>
+      <div><h3>ติดต่อ</h3><ul><li><a data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">LINE @494dekfl</a></li><li><a data-chat="phone" href="tel:0947961422">094-796-1422</a></li><li><a data-chat="email" href="mailto:firstfeel.official@gmail.com">firstfeel.official@gmail.com</a></li><li>แชตได้ทุกวัน ตลอด 24 ชั่วโมง</li></ul></div>
+    </div>
+    <p class="foot__legal">First Feel สัมผัสก่อนไป เป็นบริการเริ่มต้น ยังไม่จดทะเบียนนิติบุคคล ราคาตามใบเสนอ ภาพในเว็บเป็นภาพตัวอย่างฟรี (CC0) จาก Poly Haven ไม่ใช่สถานที่จริง</p>
+  </div>
+</footer>
+<nav class="bar" aria-label="ติดต่อด่วน"><a class="btn btn--primary" data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">แชต LINE</a><a class="btn btn--ghost" data-chat="phone" href="tel:0947961422">โทร</a></nav>
+<script src="demo.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

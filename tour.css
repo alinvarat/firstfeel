@@ -347,3 +347,10 @@ html { line-break: strict; overflow-wrap: break-word; }
   .report div, .report p { font-size: .95rem; }
   .nav { max-width: 1280px; } .nav__links a { font-size: .95rem; }
 }
+
+/* embedded inside the works page frame: hide site chrome */
+.embed .nav, .embed .menu, .embed .bar { display: none !important; }
+button.chip--go { font: inherit; font-size: .84rem; cursor: pointer; border: 1px solid var(--glass-edge, oklch(100% 0 0 / .3)); min-height: 44px; padding-inline: .95rem; }
+button.chip--go:hover { background: oklch(100% 0 0 / .22); }
+button.chip--go::after { content: "›"; margin-left: .35rem; color: var(--lamp); }
+.where { display: none !important; }

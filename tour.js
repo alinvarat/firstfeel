@@ -1,4 +1,5 @@
 (() => {
+  if (self !== top) { document.documentElement.classList.add('embed'); const b = document.createElement('base'); b.target = '_top'; document.head.appendChild(b); }
   const CFG = window.FF_CONFIG || {};
   const qs = new URLSearchParams(location.search);
   const debug = qs.has('ffdebug');
@@ -24,6 +25,13 @@
   chs.forEach((c, i) => { const li = document.createElement('li'); li.innerHTML = `<a href="#${c.id}" aria-label="ส่วนที่ ${i + 1} ${c.dataset.name}"></a>`; rail.appendChild(li); });
   const dots = [...rail.querySelectorAll('a')];
   dots.forEach((d, i) => d.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: i * (chs[0].offsetHeight || innerHeight), behavior: reduce ? 'auto' : 'smooth' }); }));
+  /* chips on the cover jump to the matching place; no match = the last (contact) chapter */
+  document.querySelectorAll('.chips .chip').forEach((el) => {
+    const t = el.textContent.trim(); let i = chs.findIndex((c) => (c.dataset.name || '').trim() === t); if (i < 0) i = chs.length - 1;
+    const b = document.createElement('button'); b.type = 'button'; b.className = el.className + ' chip--go'; b.innerHTML = el.innerHTML;
+    b.addEventListener('click', () => scrollTo({ top: i * (chs[0].offsetHeight || innerHeight), behavior: reduce ? 'auto' : 'smooth' }));
+    el.replaceWith(b);
+  });
   const whereN = document.getElementById('where-n'), whereName = document.getElementById('where-name');
   let here = -1, sceneAt = -1, sceneFrom = 0, deepest = -1;
   const setHere = (i) => {
