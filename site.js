@@ -1,4 +1,5 @@
 (() => {
+  document.querySelectorAll('[data-price]').forEach((el) => { const v = (window.FF_PRICES || {})[el.dataset.price]; if (v) el.textContent = v; });
   const CFG = window.FF_CONFIG || {};
   const debug = new URLSearchParams(location.search).has('ffdebug');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
