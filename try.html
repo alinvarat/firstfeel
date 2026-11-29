@@ -6,8 +6,8 @@
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="ทดลองใช้ระบบหน้าบ้านและหลังบ้านพร้อมกัน ส่งข้อความในฝั่งลูกค้า แล้วดูฝั่งเจ้าของรับข้อความ ตัวเลข และปฏิทิน">
-<meta property="og:title" content="ลองใช้ระบบ"><meta property="og:description" content="ทดลองใช้ระบบหน้าบ้านและหลังบ้านพร้อมกัน ส่งข้อความในฝั่งลูกค้า แล้วดูฝั่งเจ้าของรับข้อความ ตัวเลข และปฏิทิน">
+<meta name="description" content="ลองใช้ระบบหน้าบ้านและหลังบ้านใน 3 ขั้น ลูกค้าส่งข้อความ เจ้าของเห็นและบันทึกจอง แล้วดูตัวเลข">
+<meta property="og:title" content="ลองใช้ระบบ"><meta property="og:description" content="ลองใช้ระบบหน้าบ้านและหลังบ้านใน 3 ขั้น ลูกค้าส่งข้อความ เจ้าของเห็นและบันทึกจอง แล้วดูตัวเลข">
 <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
@@ -16,7 +16,7 @@
 /* ตั้งค่าของเจ้าของ: แก้ที่นี่ที่เดียว ค่าว่าง = ยังไม่เปิดใช้ */
 window.FF_CONFIG = { line: 'https://line.me/R/ti/p/@494dekfl', messenger: '', email: 'firstfeel.official@gmail.com', stats: '' };
 /* ราคาแพ็กเกจ: ใส่ข้อความราคาที่นี่ เช่น 'เริ่มต้น 0,000 บาท' ค่าว่าง = แสดง ราคาตามใบเสนอ */
-window.FF_PRICES = { front_basic: '490 บาท/เดือน · ตั้งต้น 3,000 บาท', front_full: '690 บาท/เดือน · ตั้งต้น 5,000 บาท', back: 'เพิ่ม 990 บาท/เดือน · ตั้งต้น 4,000 บาท', partner: '' };</script>
+</script>
 </head>
 <body>
 <a class="skip" href="#main">ข้ามไปเนื้อหา</a>
@@ -28,21 +28,23 @@ window.FF_PRICES = { front_basic: '490 บาท/เดือน · ตั้ง
   </div>
 </header>
 <main id="main">
-<section class="pagehead"><div class="container"><h1>ลองใช้ระบบ</h1><p class="lede">ฝั่งซ้ายคือสิ่งที่ลูกค้าเห็น ฝั่งขวาคือสิ่งที่คุณใช้ ลองส่งข้อความจากฝั่งลูกค้า แล้วดูฝั่งเจ้าของ ข้อมูลเป็นของสมมติ ไม่ถูกเก็บ</p></div></section>
-<section class="sec try" id="try"><div class="container"><div class="trytabs" role="tablist" aria-label="เลือกฝั่ง"><button type="button" role="tab" aria-selected="true" data-side="cust">ฝั่งลูกค้า</button><button type="button" role="tab" aria-selected="false" data-side="owner">ฝั่งเจ้าของ<i id="owner-dot" hidden></i></button></div><div class="try__grid"><section class="try__c" id="cust" aria-label="ฝั่งลูกค้า">
-  <h2 class="try__h"><span>ฝั่งลูกค้า</span> หน้าบ้านที่ลูกค้าเห็น</h2>
-  <div class="pv" id="cust-pv"><div class="pv__img"></div><h4 id="cv-h"></h4><p id="cv-p"></p><span class="pv__b" id="cv-b"></span></div>
-  <div class="wframe"><div class="wframe__screen"><iframe title="หน้าบ้านตัวอย่าง" src="sample-resort.html" allow="autoplay"></iframe></div></div>
-  <form class="cform" id="cust-form" novalidate>
-    <h3>ลองส่งข้อความเหมือนลูกค้า</h3>
-    <label>จุดที่สนใจ<select id="c-spot"><option>สระว่ายน้ำ</option><option>ห้องพักริมสวน</option><option>ระเบียงสวน</option></select></label>
-    <label>วันที่อยากเข้าพัก<select id="c-date"></select></label>
-    <label>ชื่อคุณ<input id="c-name" autocomplete="off" placeholder="เช่น คุณแพรว"></label>
-    <label>ข้อความ<textarea id="c-text" rows="3" placeholder="เช่น วันนี้ว่างไหมคะ"></textarea></label>
-    <button class="btn btn--primary" type="submit">ส่งข้อความถึงเจ้าของ</button>
-    <p id="cust-out" role="status"></p>
-  </form>
-</section><section class="try__o" aria-label="ฝั่งเจ้าของ"><h2 class="try__h"><span>ฝั่งเจ้าของ</span> หลังบ้านที่คุณใช้</h2><div class="app" id="app" data-app>
+<section class="pagehead pagehead--s"><div class="container"><h1>ลองใช้ระบบ</h1><p class="lede">ทำตาม 3 ขั้น ใช้เวลาไม่ถึงนาที เป็นลูกค้าส่งข้อความ แล้วดูว่าเจ้าของเห็นอะไร</p></div></section>
+<section class="sec try" id="try"><div class="container">
+  <ol class="stepper" id="stepper" aria-label="ขั้นตอน"><li data-s="1" data-state="now"><b>1</b><span>ลูกค้าถาม</span></li><li data-s="2" data-state="next"><b>2</b><span>เจ้าของเห็น</span></li><li data-s="3" data-state="next"><b>3</b><span>บันทึกจอง</span></li></ol>
+  <p class="trynote" id="trynote" role="status"></p>
+  <div class="stage1" id="cust">
+    <div class="wframe"><div class="wframe__screen"><iframe title="หน้าบ้านตัวอย่าง" src="sample-resort.html" allow="autoplay"></iframe></div></div>
+    <form class="cform" id="cust-form" novalidate>
+      <h3>ถามวันว่างจากหน้าบ้าน</h3>
+      <label>จุดที่สนใจ<select id="c-spot"><option>ห้องพักริมสวน</option><option>สระว่ายน้ำ</option><option>ระเบียงสวน</option></select></label>
+      <label>วันที่อยากเข้าพัก<select id="c-date"></select></label>
+      <label>ชื่อคุณ<input id="c-name" autocomplete="off" value="คุณแพรว"></label>
+      <label>ข้อความ<textarea id="c-text" rows="3">เสาร์นี้ห้องริมสวนว่างไหมคะ</textarea></label>
+      <button class="btn btn--primary" type="submit">ส่งข้อความถึงเจ้าของ</button>
+      <p id="cust-out" role="status"></p>
+    </form>
+  </div>
+  <div class="stage2" id="owner" hidden><div class="app" id="app" data-app>
   <div class="app__bar"><b>หลังบ้าน · ที่พักตัวอย่าง</b><span class="badge">ข้อมูลสมมติ กดเล่นได้</span></div>
   <div class="app__tabs" role="tablist" aria-label="เมนูหลังบ้าน">
     <button role="tab" type="button" aria-selected="true" data-tab="inbox">กล่องข้อความ <em id="ib-count">3</em></button>
@@ -87,7 +89,10 @@ window.FF_PRICES = { front_basic: '490 บาท/เดือน · ตั้ง
     <p class="app__hint">ใส่รายการและราคา ใบเสนอราคาและใบเสร็จขึ้นให้ทันที ใช้ชื่อและโลโก้ของคุณ</p>
   </section>
   <div class="toast" id="toast" role="status" hidden></div>
-</div></section></div><p class="note">ข้อมูลในหน้านี้เป็นของสมมติและไม่ถูกเก็บ รีเฟรชแล้วกลับเป็นเหมือนเดิม ตอนใช้จริงข้อความจะเข้าระบบของคุณและเด้งเข้า LINE</p></div></section><section class="next" id="next"><div class="container">
+</div></div>
+  <p class="try__foot"><button type="button" class="btn btn--ghost" id="try-restart" hidden>เริ่มใหม่</button></p>
+  <p class="note">ข้อมูลในหน้านี้เป็นของสมมติและไม่ถูกเก็บ ตอนใช้จริงข้อความจะเข้าระบบของคุณและเด้งเข้า LINE</p>
+</div></section><section class="next" id="next"><div class="container">
   <h2>ขั้นต่อไป</h2>
   <div class="next__cols">
     <article><h3>ขอตัวอย่างฟรี</h3><p>ส่งชื่อสถานที่มา เราทำตัวอย่างจากรูปของคุณให้ดูก่อน ไม่มีค่าใช้จ่าย</p><a class="btn btn--primary" href="contact.html#form">ขอตัวอย่างฟรี</a></article>

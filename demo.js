@@ -33,18 +33,20 @@
   }));
 
   /* inbox */
-  const MSG = [
+  const IS_TRY = !!$('#cust');
+  const MSG = IS_TRY ? [] : [
     { id: 1, who: 'คุณมะลิ', from: 'สระว่ายน้ำ', t: '10 นาทีที่แล้ว', text: 'ดูสระว่ายน้ำแล้วชอบมาก เสาร์หน้าว่างไหมคะ', d: 12, st: 'new' },
     { id: 2, who: 'คุณเอก', from: 'ห้องพักริมสวน', t: '1 ชั่วโมงที่แล้ว', text: 'อยากดูห้องที่ติดสวน ราคาเท่าไหร่ครับ', d: 14, st: 'new' },
     { id: 3, who: 'คุณนิดา', from: 'ระเบียงสวน', t: 'เมื่อเช้า', text: 'จัดงานเลี้ยง 80 ท่านได้ไหมคะ', d: 22, st: 'new' },
     { id: 4, who: 'คุณบอย', from: 'สระว่ายน้ำ', t: 'เมื่อวาน', text: 'เด็กเล็กลงสระได้ไหมครับ', d: 8, st: 'done' },
   ];
-  let cur = 1;
+  let cur = IS_TRY ? 0 : 1;
   const ibL = $('#ib-list'), ibV = $('#ib-view'), ibC = $('#ib-count');
   const drawIb = () => {
     ibC.textContent = MSG.filter((m) => m.st === 'new').length;
     ibL.innerHTML = MSG.map((m) => `<li><button type="button" data-id="${m.id}" aria-current="${m.id === cur}"><b>${m.who}</b>${m.st === 'new' ? '<i class="dot" aria-label="ใหม่"></i>' : ''}<span>${m.text}</span><small>จากจุด ${m.from} · ${m.t}</small></button></li>`).join('');
     const m = MSG.find((x) => x.id === cur);
+    if (!m) { ibV.innerHTML = '<p class="ib__empty">ยังไม่มีข้อความ<br>กลับไปขั้นที่ 1 แล้วลองส่งข้อความจากฝั่งลูกค้า</p>'; return; }
     ibV.innerHTML = `<h4>${m.who}</h4><p class="ib__q">${m.text}</p><p class="ib__meta">มาจากจุด ${m.from} · ${m.t}${m.d ? ' · อยากเข้าวันที่ ' + m.d + ' ธ.ค.' : ''}</p>
       <div class="actions"><button class="btn btn--primary" type="button" data-a="line">ส่งเข้า LINE ฉัน</button><button class="btn btn--ghost" type="button" data-a="visit">บันทึกจองวันที่ ${m.d || 12}</button><button class="btn btn--ghost" type="button" data-a="done">${m.st === 'done' ? 'ตอบแล้ว ✓' : 'ทำเครื่องหมายว่าตอบแล้ว'}</button></div>
       <div class="line" id="line-pv" hidden><b>LINE · First Feel</b><p>มีข้อความสอบถามใหม่จาก ${m.who}: “${m.text}” (จุด ${m.from})</p></div>`;
@@ -54,7 +56,7 @@
     const a = e.target.closest('button[data-a]'); if (!a) return; const m = MSG.find((x) => x.id === cur);
     if (a.dataset.a === 'done') { m.st = m.st === 'done' ? 'new' : 'done'; drawIb(); }
     if (a.dataset.a === 'line') { $('#line-pv').hidden = false; say('ส่งเข้า LINE แล้ว (ตัวอย่าง)'); }
-    if (a.dataset.a === 'visit') { calSet('r1', m.d || 12, 'b'); say('บันทึกจองลงปฏิทินแล้ว ดูที่แท็บ ปฏิทินห้อง'); }
+    if (a.dataset.a === 'visit') { calSet('r1', m.d || 12, 'b'); say('บันทึกจองลงปฏิทินแล้ว'); document.dispatchEvent(new CustomEvent('ff-booked', { detail: m.d || 12 })); }
   });
   drawIb();
 
@@ -64,7 +66,7 @@
   let rNow = 14; const X = { open: 0, chat: 0, msg: 0 };
   const drawSt = (r) => { rNow = r;
     const v = rng(r, 11 + r), tot0 = v.reduce((a, b) => a + b, 0), m = Math.max(...v); const tot = tot0;
-    $('#st-kpis').innerHTML = [['คนเปิดดู', fmt(tot + X.open)], ['กดแชต', fmt(Math.round(tot * 0.069) + X.chat)], ['ข้อความสอบถามใหม่', fmt(Math.round(tot * 0.007) + X.msg)], ['นัดเข้าชม (คุณบันทึก)', fmt(Math.round(tot * 0.011))]].map(([a, b]) => `<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');
+    $('#st-kpis').innerHTML = [['คนเปิดดู', fmt(tot + X.open)], ['กดแชต', fmt(Math.round(tot * 0.069) + X.chat)], ['ข้อความสอบถามใหม่', fmt((IS_TRY ? 0 : Math.round(tot * 0.007)) + X.msg)], ['นัดเข้าชม (คุณบันทึก)', fmt(Math.round(tot * 0.011))]].map(([a, b]) => `<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');
     $('#st-bars').innerHTML = v.map((x, i) => `<i style="--v:${Math.round((x / m) * 100)}" title="วันที่ ${i + 1}: ${x} คน"></i>`).join('');
     $('#st-rank').innerHTML = SPOTS.map(([n, w, t]) => `<li><span>${n}</span><i style="--v:${w}"></i><b>${t}</b></li>`).join('');
   };
@@ -112,30 +114,36 @@
   $('#qt-f').addEventListener('input', (e) => { const t = e.target; if (!t.dataset.k) return; Q[+t.dataset.i][t.dataset.k] = t.dataset.k === 'n' ? t.value : Math.max(0, +t.value || 0); paper(); });
   $('#qt-f').addEventListener('click', (e) => { if (e.target.id === 'qt-add') { Q.push({ n: 'รายการใหม่', q: 1, p: 0 }); drawQ(); } });
   drawQ();
-  /* ---------- ลองใช้ ฝั่งลูกค้า -> ฝั่งเจ้าของ ---------- */
+  /* ---------- ลองใช้: 3 ขั้น ---------- */
   const cust = $('#cust');
   if (cust) {
-    let nid = 100;
-    const f = $('#cust-form'), out = $('#cust-out');
+    const owner = $('#owner'), note = $('#trynote'), steps = $$('#stepper li');
+    const NOTES = {
+      1: 'ขั้นที่ 1 · เป็นลูกค้า: ลูกค้าเปิดลิงก์ดูสถานที่ในกรอบ (ลากดูรอบตัวได้) แล้วถามวันว่างจากฟอร์มด้านล่าง ใส่ข้อความไว้ให้แล้ว กดส่งได้เลย',
+      2: 'ขั้นที่ 2 · เป็นเจ้าของ: ข้อความเข้ากล่องของคุณแล้ว และเด้งเข้า LINE ทันที ลองกดปุ่ม “บันทึกจอง” ด้านล่างข้อความ',
+      3: 'ขั้นที่ 3 · เจ้าของบันทึกจองแล้ว: วันนั้นขึ้นในปฏิทินห้อง ลองกดแท็บ “ตัวเลข” จะเห็นคนเปิดดูและข้อความเพิ่มขึ้น หรือกด “เริ่มใหม่” เพื่อลองอีกรอบ',
+    };
+    const go = (n) => {
+      steps.forEach((li) => { const k = +li.dataset.s; li.dataset.state = k < n ? 'done' : k === n ? 'now' : 'next'; li.setAttribute('aria-current', k === n ? 'step' : 'false'); });
+      cust.hidden = n !== 1; owner.hidden = n === 1; note.textContent = NOTES[n];
+      $('#try-restart').hidden = n === 1;
+      if (n === 2) $('[data-tab=inbox]').click();
+      if (n === 3) $('[data-tab=cal]').click();
+      note.scrollIntoView({ block: 'nearest' });
+    };
+    steps.forEach((li) => li.addEventListener('click', () => { const k = +li.dataset.s; if (k === 1 || MSG.length) go(k); }));
+    $('#try-restart').addEventListener('click', () => location.reload());
+    let nid = 100; const f = $('#cust-form'), out = $('#cust-out'), dsel = $('#c-date');
     X.open = 1; drawSt(rNow);
     const fr = $('iframe', cust); if (fr) fr.addEventListener('load', () => { X.open += 1; drawSt(rNow); });
-    const dsel = $('#c-date');
-    const drawDates = () => { dsel.innerHTML = Array.from({ length: 31 }, (_, i) => i + 1).map((d) => { const s = state[room === 'r1' ? 'r1' : 'r1'][d]; return `<option value="${d}"${s ? ' disabled' : ''}>${d} ธ.ค.${s ? ' (ไม่ว่าง)' : ''}</option>`; }).join(''); };
-    drawDates();
-    const baseCal = drawCal; // refresh date list whenever owner changes the calendar
-    cust.addEventListener('focusin', drawDates);
+    dsel.innerHTML = Array.from({ length: 31 }, (_, i) => i + 1).map((d) => `<option value="${d}"${state.r1[d] ? ' disabled' : ''}${d === 15 ? ' selected' : ''}>${d} ธ.ค.${state.r1[d] ? ' (ไม่ว่าง)' : ''}</option>`).join('');
     f.addEventListener('submit', (e) => {
       e.preventDefault(); const n = $('#c-name').value.trim(), t = $('#c-text').value.trim();
       if (!n || !t) { out.textContent = 'ใส่ชื่อและข้อความก่อนนะครับ'; out.dataset.k = 'err'; return; }
-      const d = +dsel.value, sp = $('#c-spot').value;
-      MSG.unshift({ id: nid++, who: n, from: sp, t: 'เมื่อกี้', text: t, d, st: 'new' }); cur = MSG[0].id; X.chat += 1; X.msg += 1; drawIb(); drawSt(rNow);
-      out.textContent = 'ส่งข้อความถึงเจ้าของแล้ว ลองดูฝั่งเจ้าของ ข้อความขึ้นในกล่องข้อความและเด้งเข้า LINE'; out.dataset.k = 'ok'; f.reset();
-      $('#owner-dot').hidden = false; say('LINE: มีข้อความสอบถามใหม่จาก ' + n);
+      MSG.unshift({ id: nid++, who: n, from: $('#c-spot').value, t: 'เมื่อกี้', text: t, d: +dsel.value, st: 'new' }); cur = MSG[0].id; X.chat += 1; X.msg += 1; drawIb(); drawSt(rNow);
+      go(2); $('#line-pv').hidden = false; say('LINE: มีข้อความสอบถามใหม่จาก ' + n);
     });
-    // owner edits -> customer sees
-    const cv = $('#cust-pv'); const sync = () => { const h = $('#pv-h'), p = $('#pv-p'), b = $('#pv-b'); $('#cv-h').textContent = h.textContent; $('#cv-p').textContent = p.textContent; $('#cv-b').textContent = b.textContent; cv.style.setProperty('--pc', pv.style.getPropertyValue('--pc')); };
-    ['input', 'click'].forEach((ev) => $('[data-pane=edit]').addEventListener(ev, sync)); sync();
-    $$('.trytabs button').forEach((b) => b.addEventListener('click', () => { $$('.trytabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b))); document.body.dataset.side = b.dataset.side; if (b.dataset.side === 'owner') $('#owner-dot').hidden = true; }));
-    document.body.dataset.side = 'cust';
+    document.addEventListener('ff-booked', () => go(3));
+    go(1);
   }
 })();
