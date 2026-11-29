@@ -18,8 +18,16 @@
       $$('.wmode button', show).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       show.dataset.mode = b.dataset.mode;
     }));
+    let kind = 'photo';
+    const setKind = (k) => {
+      kind = k; $$('.wkind button', show).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.kind === k)));
+      $$('.wpanel', show).forEach((p) => { const f = $('iframe', p), u = k === 'tour' ? f.dataset.tour : f.dataset.photo; f.dataset.src = u; if (f.src) f.src = u; const a = $('[data-full]', p); if (a) a.href = u; });
+    };
+    $$('.wkind button', show).forEach((b) => b.addEventListener('click', () => setKind(b.dataset.kind)));
     const h = location.hash.slice(1);
-    pick(tabs.some((t) => t.dataset.style === h) ? h : tabs[0].dataset.style);
+    const hit = tabs.some((t) => t.dataset.style === h);
+    pick(hit ? h : tabs[0].dataset.style);
+    if (hit) setTimeout(() => { const s = document.getElementById('show'); s && s.scrollIntoView(); }, 50);
   }
 
   /* ---------- backend: working demo ---------- */

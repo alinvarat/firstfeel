@@ -572,3 +572,10 @@ body[data-side="cust"] .try__o, body[data-side="owner"] .try__c { display: none;
 .plans__sum { margin: var(--space-lg) 0 var(--space-sm); padding: var(--space-md) var(--space-lg); background: var(--color-paper-2); border-radius: var(--radius-card); text-wrap: balance; }
 .plans__sum ~ p.note { margin-block: var(--space-md); }
 .plans__sum ~ p:last-child { display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-lg); }
+.wshow__tools { grid-template-columns: minmax(0, 1fr); }
+.wkind__note { color: var(--color-ink-2); font-size: var(--text-sm); margin: 0 0 var(--space-lg); max-width: 60ch; text-wrap: balance; }
+.wshow__tools .wmode { margin-right: var(--space-sm); }
+.wctl { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.plans__360 { margin: 0 0 var(--space-sm); padding: var(--space-md) var(--space-lg); border: 1px dashed var(--color-rule); border-radius: var(--radius-card); text-wrap: balance; }
+.plans__360 a { font-weight: 600; text-underline-offset: 5px; }
+.plans__360 b::after { content: " ·"; }

@@ -128,8 +128,9 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault(); const v = (n) => form.elements[n].value.trim();
       if (!v('name')) { err.hidden = false; form.elements.name.focus(); return; } err.hidden = true;
-      const lines = ['สวัสดีครับ สนใจขอตัวอย่างงาน First Feel', 'สถานที่: ' + v('name'), 'ประเภท: ' + v('type')];
-      if (v('area')) lines.push('จังหวัด: ' + v('area')); if (v('link')) lines.push('ลิงก์: ' + v('link'));
+      const en = document.documentElement.lang === 'en', ty = form.elements.type.selectedOptions[0] ? form.elements.type.selectedOptions[0].textContent.trim() : v('type');
+      const lines = en ? ['Hello, I would like a free sample from First Feel', 'Place: ' + v('name'), 'Type: ' + ty] : ['สวัสดีครับ สนใจขอตัวอย่างงาน First Feel', 'สถานที่: ' + v('name'), 'ประเภท: ' + ty];
+      if (v('area')) lines.push((en ? 'Province: ' : 'จังหวัด: ') + v('area')); if (v('link')) lines.push((en ? 'Link: ' : 'ลิงก์: ') + v('link'));
       txt.textContent = lines.join('\n'); out.hidden = false; ok.textContent = ''; track('Lead message', { type: v('type') });
     });
     document.getElementById('lead-copy').addEventListener('click', () => {
