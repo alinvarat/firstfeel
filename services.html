@@ -3,131 +3,95 @@
 <head>
 <meta charset="utf-8">
 <title>แพ็กเกจ First Feel</title>
-<meta name="color-scheme" content="only light">
-<meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="แพ็กเกจหน้าบ้านและระบบหลังบ้าน เลือกแยกหรือรวมกัน ราคาตามใบเสนอ">
-<meta property="og:title" content="แพ็กเกจ First Feel">
-<meta property="og:description" content="แพ็กเกจหน้าบ้านและระบบหลังบ้าน เลือกแยกหรือรวมกัน ราคาตามใบเสนอ">
+<meta property="og:title" content="แพ็กเกจ First Feel"><meta property="og:description" content="แพ็กเกจหน้าบ้านและระบบหลังบ้าน เลือกแยกหรือรวมกัน ราคาตามใบเสนอ">
 <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600&family=Sarabun:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="tour.css">
 <script>document.documentElement.classList.add('js');
 /* ตั้งค่าของเจ้าของ: แก้ที่นี่ที่เดียว ค่าว่าง = ยังไม่เปิดใช้ */
-window.FF_CONFIG = { line: 'https://line.me/R/ti/p/@494dekfl', messenger: '', email: 'firstfeel.official@gmail.com', stats: '' };</script>
+window.FF_CONFIG = { line: 'https://line.me/R/ti/p/@494dekfl', messenger: '', email: 'firstfeel.official@gmail.com', stats: '' };
+/* ราคาแพ็กเกจ: ใส่ข้อความราคาที่นี่ เช่น 'เริ่มต้น 0,000 บาท' ค่าว่าง = แสดง ราคาตามใบเสนอ */
+window.FF_PRICES = { front_basic: '', front_full: '', back: '', partner: '' };</script>
 </head>
-<body data-page="services">
-<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
-<header class="nav">
-  <div class="container nav__in">
-    <a class="brand" href="index.html" aria-label="First Feel สัมผัสก่อนไป หน้าแรก"><img src="assets/logo-icon.svg" alt="" width="36" height="36"><span class="brand__t"><b>First Feel</b><small>สัมผัสก่อนไป</small></span></a>
-    <nav class="nav__links" aria-label="เมนูหลัก"><a href="works.html">หน้าบ้านที่แขกเห็น</a><a href="backend.html">หลังบ้านที่คุณใช้</a><a href="services.html" aria-current="page">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อ</a></nav>
-    <a class="btn btn--primary btn--sm" href="contact.html#demo">ขอตัวอย่างฟรี</a>
-  </div>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></symbol>
+<symbol id="i-drag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+<div class="stage" aria-hidden="true"></div>
+<div class="flash" aria-hidden="true"></div>
+<header class="nav glass">
+  <a class="brand" href="index.html"><img class="brand__mark" src="assets/logo-icon.svg" alt="" width="28" height="28"><b>First Feel</b><span>สัมผัสก่อนไป</span></a>
+  <nav class="nav__links" aria-label="เมนูหลัก"><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a><a href="backend.html">หลังบ้านที่คุณใช้</a><a href="services.html" aria-current="page">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อ</a></nav>
+  <a class="btn btn--primary nav__cta" href="contact.html#c-form">ขอตัวอย่างฟรี</a>
+  <button class="round glass nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="เปิดเมนู"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<main id="main">
-<section class="pagehead"><div class="container"><h1>แพ็กเกจ</h1><p class="lede">มีสองส่วนให้เลือก หน้าบ้านให้แขกดู และหลังบ้านให้คุณจัดการ ซื้อแยกหรือรวมกันก็ได้</p></div></section>
-<section class="sec sec--tint" id="plans">
-  <div class="container">
-    <h2>เลือกแพ็กเกจที่เหมาะกับคุณ</h2>
-    <div class="plans">
-      <article><h3>เริ่มจากรูปที่มี</h3><p class="who">ที่พักและร้านที่มีรูปสวยอยู่แล้ว</p><ul><li>หน้ารูปเรียงเป็นเรื่อง</li><li>ปุ่มแชต LINE หรือ Messenger</li><li>ลิงก์และ QR</li></ul></article>
-      <article class="main"><h3>ครบชุดพร้อมภาพ 360 องศา</h3><p class="who">เหมาะกับรีสอร์ต สถานที่จัดงาน และโครงการ</p><ul><li>เดินดูทีละจุด พร้อมภาพ 360 องศา</li><li>เสียงจริงของสถานที่</li><li>ปุ่มแชตทุกจุด</li><li>ดูตัวเลขได้ตลอดเวลา</li></ul></article>
-      <article><h3>เอเจนซีและพาร์ตเนอร์</h3><p class="who">ช่างภาพ เอเจนซี และเครือหลายสาขา</p><ul><li>ทำให้หลายสถานที่ในชื่อของคุณ</li><li>ใช้ชื่อและโลโก้ของคุณ</li><li>ตกลงเงื่อนไขร่วมกัน</li></ul></article>
-    </div>
-    <p class="note">ราคาตามใบเสนอ ขอตัวอย่างฟรี</p>
-  </div>
-</section><section class="sec" id="be-plan">
-  <div class="container split">
-    <h2>ระบบหลังบ้าน</h2>
-    <div>
-      <p class="lead">ทำตามงานของแต่ละที่ เลือกส่วนที่ต้องใช้ เช่น ปฏิทินการจอง กล่องข้อความรวม รายงาน และใบเสนอราคา</p>
-      <p class="note">ราคาตามขอบเขตงานในใบเสนอ ซื้อคู่กับหน้าบ้านหรือซื้อแยกก็ได้</p>
-      <div class="actions"><a class="btn btn--ghost" href="backend.html">ดูตัวอย่างหลังบ้าน</a></div>
-    </div>
-  </div>
+<nav class="menu glass glass--thick" id="menu" aria-label="เมนูหลัก" hidden><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a><a href="backend.html">หลังบ้านที่คุณใช้</a><a href="services.html" aria-current="page">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อ</a><a href="contact.html#c-form" class="menu__cta">ขอตัวอย่างฟรี</a></nav>
+<p class="where glass" aria-live="polite"><span id="where-n">ส่วนที่ 1</span> <b id="where-name"></b></p>
+<ol class="rail glass" aria-label="ส่วนต่างๆ ในหน้านี้"></ol>
+<div class="dock"><button class="round glass" type="button" data-sound aria-pressed="false" aria-label="เปิดเสียงบรรยากาศ"><svg aria-hidden="true"><use href="#i-sound"/></svg></button></div>
+<p class="hint glass" aria-hidden="true"><svg aria-hidden="true"><use href="#i-drag"/></svg>ลากเพื่อมองรอบตัว ปัดลงเพื่อเดินต่อ</p>
+<main>
+<section class="ch" id="c0" data-scene="lythwood_terrace" data-yaw="205" data-name="แพ็กเกจ">
+<div class="ch__in">
+<h1>แพ็กเกจและบริการ</h1>
+<p class="lede">มีสองส่วนให้เลือก หน้าบ้านให้ลูกค้าดู และหลังบ้านให้คุณจัดการ ซื้อแยกหรือรวมกันก็ได้ ส่งมอบเป็นลิงก์และ QR ที่เปิดบนมือถือได้ทันที</p>
+<div class="actions"><a class="btn btn--lamp" href="#c1">ดูแพ็กเกจ</a><a class="btn btn--ghost" href="contact.html#c-form">ขอตัวอย่างฟรี</a></div>
+</div>
 </section>
-<section class="sec" id="get">
-  <div class="container split">
-    <h2>ในลิงก์เดียวมีอะไรบ้าง</h2>
-    <ul class="list2">
-      <li><b>เดินดูทีละจุด</b><span>เรียงรูปหรือภาพ 360 องศาเป็นลำดับ ไล่ดูได้เหมือนเดินจริง</span></li>
-      <li><b>เริ่มจากรูปที่มี</b><span>ใช้รูปเดิมของคุณ ไม่ต้องรอถ่ายใหม่</span></li>
-      <li><b>เสียงจริง</b><span>กดเปิดฟังเองได้</span></li>
-      <li><b>ปุ่มแชตทุกจุด</b><span>ไปที่ LINE OA หรือ Messenger ของคุณ</span></li>
-      <li><b>ลิงก์และ QR</b><span>วางที่เพจ Google Maps IG หรือหน้างาน</span></li>
-      <li><b>ดูตัวเลขได้ตลอดเวลา</b><span>กี่คนเปิดดู กี่คนกดแชต กี่คนนัดเข้าชม</span></li>
-    </ul>
-  </div>
-</section><section class="sec" id="vs">
-  <div class="container">
-    <h2>ต่างจากที่ใช้อยู่ตอนนี้ยังไง</h2>
-    <div class="tablewrap" tabindex="0" role="region" aria-label="ตารางเทียบ เลื่อนดูได้">
-      <table>
-        <thead><tr><th scope="col"><span class="visually-hidden">เรื่อง</span></th><th scope="col">อัลบั้มรูป</th><th scope="col">คลิปรีวิว</th><th scope="col" class="me">First Feel</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">ใช้รูปที่มีอยู่ได้</th><td>ได้</td><td>ต้องถ่ายใหม่</td><td class="me">ได้</td></tr>
-          <tr><th scope="row">เดินดูทีละจุดตามลำดับ</th><td>ไม่ได้</td><td>ตามที่ตัดต่อ</td><td class="me">ได้</td></tr>
-          <tr><th scope="row">มีเสียงจริง</th><td>ไม่มี</td><td>มักใส่เพลงทับ</td><td class="me">มี</td></tr>
-          <tr><th scope="row">มีปุ่มแชตในหน้า</th><td>ไม่มี</td><td>ไม่มี</td><td class="me">ทุกจุด</td></tr>
-          <tr><th scope="row">นับคนกดแชต</th><td>ไม่ได้</td><td>ไม่ได้</td><td class="me">ดูได้ตลอด</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">เราไม่ได้มาแทนรูปหรือคลิปของคุณ เรารวมของที่คุณมีให้พาคนไปถึงปุ่มแชต</p>
-  </div>
-</section><section class="sec sec--tint" id="how">
-  <div class="container">
-    <h2>คุณเตรียมแค่นี้ ที่เหลือเราทำ</h2>
-    <ol class="steps">
-      <li><span class="n">1</span><b>คุยกันก่อน</b><span>บอกว่าอยากให้คนที่เปิดดูทำอะไรต่อ เช่น แชตถามวันว่าง</span></li>
-      <li><span class="n">2</span><b>ส่งรูปให้เรา</b><span>รูปที่มี หรือนัดให้เราไปถ่ายเพิ่ม</span></li>
-      <li><span class="n">3</span><b>เราจัดให้</b><span>เรียงจุด ใส่เสียง ใส่ปุ่มแชต</span></li>
-      <li><span class="n">4</span><b>ตรวจแล้วเปิดใช้</b><span>คุณลองดูบนมือถือก่อนปล่อยจริง</span></li>
-    </ol>
-    <div class="prep">
-      <h3>ที่เราขอจากคุณ</h3>
-      <ul>
-        <li>รูปอย่างน้อย 8 รูป หรือนัดให้เราไปถ่ายเพิ่ม</li>
-        <li>ลิงก์ LINE OA หรือเพจที่อยากให้คนแชตเข้ามา</li>
-        <li>3 คำถามที่ถูกถามบ่อยที่สุด</li>
-        <li>ยืนยันว่ารูปเป็นของคุณหรือได้รับอนุญาตให้ใช้</li>
-      </ul>
-    </div>
-  </div>
-</section><section class="sec" id="proof">
-  <div class="container split">
-    <h2>วัดผลให้เห็น ไม่สัญญาลอยๆ</h2>
-    <div>
-      <p class="lead">เราแบ่งคนที่เปิดดูครึ่งต่อครึ่ง ครึ่งหนึ่งเห็นหน้าเดิมของคุณ อีกครึ่งเห็นหน้าใหม่ ในช่วงเวลาเดียวกัน แล้วนับคนที่กดแชตและนัดเข้าชมจริง ไม่ดูแค่ยอดวิว</p>
-      <p class="note">เรายังไม่มีผลจากที่พักจริง และไม่รับประกันยอดจอง จึงรับที่พักกลุ่มแรกจำนวนจำกัดมาลองด้วยกัน</p>
-    </div>
-  </div>
-</section><section class="next" id="next"><div class="container">
-  <h2>ลองกันเลย</h2>
-  <div class="next__cols">
-    <article><h3>ขอตัวอย่างฟรี</h3><p>ส่งชื่อสถานที่มา เราทำตัวอย่างจากรูปของคุณให้ดูก่อน ไม่มีค่าใช้จ่าย</p><a class="btn btn--primary" href="contact.html#demo">ขอตัวอย่างฟรี</a></article>
-    <article><h3>แชต LINE</h3><p>ถามราคาหรือขอดูตัวอย่างได้เลย แชตได้ทุกวัน ตลอด 24 ชั่วโมง</p><a class="btn btn--ghost" data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">แชต LINE @494dekfl</a></article>
-    <article><h3>โทรหรือส่งอีเมล</h3><p>094-796-1422 หรือ firstfeel.official@gmail.com</p><a class="btn btn--ghost" data-chat="phone" href="tel:0947961422">โทร 094-796-1422</a></article>
-  </div>
-</div></section>
+<section class="ch ch--wide" id="c1" data-scene="treetop_balcony" data-yaw="252" data-name="หน้าบ้าน">
+<div class="ch__in">
+<h2>หน้าบ้าน สำหรับลูกค้าที่จะมาพัก</h2>
+<div class="pk"><div class="pk__card glass"><h3>จากรูปที่มี</h3><p class="who">ที่พักและร้านที่มีรูปสวยอยู่แล้ว</p><ul><li>หน้ารูปเรียงเป็นเรื่อง</li><li>ปุ่มแชต LINE หรือ Messenger</li><li>ลิงก์และ QR</li></ul><p class="price" data-price="front_basic">ราคาตามใบเสนอ</p></div><div class="pk__card pk__card--main glass"><h3>ครบชุดพร้อมภาพ 360 องศา</h3><p class="who">รีสอร์ต สถานที่จัดงาน โครงการ</p><ul><li>เดินดูทีละจุด พร้อมภาพ 360 องศา</li><li>เสียงจริงของสถานที่</li><li>ปุ่มแชตทุกจุด</li><li>ดูตัวเลขได้ตลอดเวลา</li></ul><p class="price" data-price="front_full">ราคาตามใบเสนอ</p></div><div class="pk__card glass"><h3>เอเจนซีและพาร์ตเนอร์</h3><p class="who">ช่างภาพ เอเจนซี เครือหลายสาขา</p><ul><li>ทำให้หลายสถานที่ในชื่อของคุณ</li><li>ใช้ชื่อและโลโก้ของคุณ</li><li>ตกลงเงื่อนไขร่วมกัน</li></ul><p class="price" data-price="partner">คุยรายละเอียดก่อน</p></div></div>
+<p class="note">ปัดการ์ดซ้ายขวาเพื่อดูแพ็กเกจอื่น</p>
+</div>
+</section>
+<section class="ch ch--wide" id="c2" data-scene="wooden_lounge" data-yaw="198" data-name="หลังบ้าน">
+<div class="ch__in">
+<h2>หลังบ้าน สำหรับคุณและทีม</h2>
+<div class="grid2"><div class="glass"><b>ปฏิทินการจอง</b><span>ห้องว่าง วันที่จอง มัดจำ</span></div><div class="glass"><b>กล่องข้อความรวม</b><span>LINE Messenger ฟอร์ม</span></div><div class="glass"><b>ตัวเลขและรายงาน</b><span>ดูได้ตลอดเวลา</span></div><div class="glass"><b>ใบเสนอราคาและใบเสร็จ</b><span>ใช้ชื่อและโลโก้ของคุณ</span></div></div>
+<p class="lede">ทำตามงานของแต่ละที่ เลือกเฉพาะส่วนที่ต้องใช้ ราคาตามขอบเขตงานในใบเสนอ</p>
+<div class="actions"><a class="btn btn--lamp" href="backend.html">ดูตัวอย่างหลังบ้าน</a></div>
+</div>
+</section>
+<section class="ch ch--wide" id="c3" data-scene="cayley_lookout" data-yaw="252" data-name="ในลิงก์เดียว">
+<div class="ch__in">
+<h2>หน้าบ้านหนึ่งลิงก์ มีอะไรบ้าง</h2>
+<div class="grid2"><div class="glass"><b>เดินดูทีละจุด</b><span>เรียงรูปหรือภาพ 360 องศาให้ไล่ดู</span></div><div class="glass"><b>เริ่มจากรูปที่มี</b><span>ใช้รูปเดิม ไม่ต้องรอถ่ายใหม่</span></div><div class="glass"><b>เสียงจริง</b><span>กดเปิดฟังเองได้</span></div><div class="glass"><b>ปุ่มแชตทุกจุด</b><span>ไป LINE OA หรือ Messenger</span></div><div class="glass"><b>ลิงก์และ QR</b><span>วางที่เพจ Maps IG หน้างาน</span></div><div class="glass"><b>ดูตัวเลขได้ตลอดเวลา</b><span>กี่คนเปิดดู กี่คนกดแชต</span></div></div>
+</div>
+</section>
+<section class="ch ch--wide" id="c4" data-scene="relax_inn_seaview_suite" data-yaw="252" data-name="เทียบกับที่ใช้อยู่">
+<div class="ch__in">
+<h2>ต่างจากที่ใช้อยู่ตอนนี้ยังไง</h2>
+<div class="vs glass" tabindex="0" role="region" aria-label="ตารางเทียบ เลื่อนดูได้"><table><thead><tr><th scope="col"><span class="sr">เรื่อง</span></th><th scope="col">อัลบั้มรูป</th><th scope="col">คลิปรีวิว</th><th scope="col" class="me">First Feel</th></tr></thead><tbody><tr><th scope="row">ใช้รูปที่มี</th><td class="y">ได้</td><td>ต้องถ่ายใหม่</td><td class="y me">ได้</td></tr><tr><th scope="row">เดินดูทีละจุด</th><td>ไม่ได้</td><td>ตามที่ตัดต่อ</td><td class="y me">ได้</td></tr><tr><th scope="row">มีเสียงจริง</th><td>ไม่มี</td><td>มักใส่เพลงทับ</td><td class="y me">มี</td></tr><tr><th scope="row">ปุ่มแชตในหน้า</th><td>ไม่มี</td><td>ไม่มี</td><td class="y me">ทุกจุด</td></tr><tr><th scope="row">นับคนกดแชต</th><td>ไม่ได้</td><td>ไม่ได้</td><td class="y me">ดูได้ตลอด</td></tr></tbody></table></div>
+<p class="note">เราไม่ได้มาแทนรูปหรือคลิปของคุณ เรารวมของที่คุณมีให้พาคนไปถึงปุ่มแชต</p>
+</div>
+</section>
+<section class="ch" id="c5" data-scene="sundowner_overlook" data-yaw="270" data-name="การนับผล">
+<div class="ch__in">
+<h2>เรานับผลยังไง</h2>
+<p class="lede">เราแบ่งคนที่เปิดดูครึ่งต่อครึ่ง ครึ่งหนึ่งเห็นหน้าเดิมของคุณ อีกครึ่งเห็นหน้าใหม่ ในช่วงเวลาเดียวกัน แล้วนับคนที่กดแชตและนัดเข้าชมจริง ไม่ดูแค่ยอดวิว</p>
+<p class="note">เรายังไม่มีผลจากที่พักจริง และไม่รับประกันยอดจอง จึงรับที่พักกลุ่มแรกจำนวนจำกัดมาลองด้วยกัน</p>
+<div class="actions"><a class="btn btn--primary" href="contact.html#c-form"><svg aria-hidden="true"><use href="#i-chat"/></svg>ขอตัวอย่างฟรี</a></div>
+</div>
+</section>
+<section class="ch" id="c-end" data-scene="lythwood_terrace" data-ambience="garden" data-yaw="325" data-name="ติดต่อ">
+<div class="ch__in">
+<h2>ติดต่อเรา</h2>
+<ul class="ways glass"><li><span>LINE</span><a data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">@494dekfl แชตได้ทุกวัน ตลอด 24 ชั่วโมง</a></li><li><span>โทร</span><a data-chat="phone" href="tel:0947961422">094-796-1422</a></li><li><span>อีเมล</span><a data-chat="email" href="mailto:firstfeel.official@gmail.com">firstfeel.official@gmail.com</a></li></ul>
+<div class="actions"><a class="btn btn--primary" href="contact.html#c-form"><svg aria-hidden="true"><use href="#i-chat"/></svg>ขอตัวอย่างฟรี</a></div>
+<p class="foot"><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a> <a href="backend.html">หลังบ้านที่คุณใช้</a> <a href="services.html">แพ็กเกจ</a> <a href="about.html">เกี่ยวกับเรา</a> <a href="contact.html">ติดต่อ</a> <a href="privacy.html">ความเป็นส่วนตัว</a></p>
+<p class="note">First Feel สัมผัสก่อนไป เป็นบริการเริ่มต้น ยังไม่จดทะเบียนนิติบุคคล ภาพในเว็บเป็นภาพตัวอย่างฟรี (CC0) จาก Poly Haven</p>
+</div>
+</section>
 </main>
-<footer class="foot">
-  <div class="container">
-    <div class="foot__grid">
-      <div class="foot__brand">
-        <a class="brand" href="index.html"><img src="assets/logo-icon.svg" alt="" width="40" height="40"><span class="brand__t"><b>First Feel</b><small>สัมผัสก่อนไป</small></span></a>
-        <p>ทำหน้าเว็บมือถือลิงก์เดียวให้ที่พักและสถานที่จัดงาน ให้คนเห็นที่ของคุณก่อนตัดสินใจมา</p>
-      </div>
-      <div><h3>บริการ</h3><ul><li><a href="services.html">แพ็กเกจและราคา</a></li><li><a href="services.html#plans">แพ็กเกจ</a></li><li><a href="works.html">หน้าบ้านที่แขกเห็น</a></li><li><a href="backend.html">หลังบ้านที่คุณใช้</a></li><li><a href="services.html#vs">เทียบกับที่ใช้อยู่</a></li></ul></div>
-      <div><h3>บริษัท</h3><ul><li><a href="about.html">เกี่ยวกับเรา</a></li><li><a href="about.html#principles">หลักที่เราทำงาน</a></li><li><a href="contact.html#faq">คำถามที่เจอบ่อย</a></li><li><a href="privacy.html">ความเป็นส่วนตัว</a></li></ul></div>
-      <div><h3>ติดต่อ</h3><ul><li><a data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">LINE @494dekfl</a></li><li><a data-chat="phone" href="tel:0947961422">094-796-1422</a></li><li><a data-chat="email" href="mailto:firstfeel.official@gmail.com">firstfeel.official@gmail.com</a></li><li>แชตได้ทุกวัน ตลอด 24 ชั่วโมง</li></ul></div>
-    </div>
-    <p class="foot__legal">First Feel สัมผัสก่อนไป เป็นบริการเริ่มต้น ยังไม่จดทะเบียนนิติบุคคล ราคาตามใบเสนอ ภาพตัวอย่างในเว็บเป็นไฟล์ CC0 จาก Poly Haven</p>
-  </div>
-</footer>
-<nav class="bar" aria-label="ติดต่อด่วน"><a class="btn btn--primary" data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">แชต LINE</a><a class="btn btn--ghost" data-chat="phone" href="tel:0947961422">โทร</a></nav>
-<script src="app.js"></script>
+<script src="assets/three.min.js"></script>
+<script src="tour.js"></script>
 </body>
 </html>

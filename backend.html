@@ -3,119 +3,90 @@
 <head>
 <meta charset="utf-8">
 <title>หลังบ้านที่คุณใช้</title>
-<meta name="color-scheme" content="only light">
-<meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="ระบบหลังบ้านสำหรับที่พักและสถานที่จัดงาน การจอง ข้อความ และรายงานในที่เดียว ทำตามงานของแต่ละที่">
-<meta property="og:title" content="หลังบ้านที่คุณใช้">
-<meta property="og:description" content="ระบบหลังบ้านสำหรับที่พักและสถานที่จัดงาน การจอง ข้อความ และรายงานในที่เดียว ทำตามงานของแต่ละที่">
+<meta name="description" content="ระบบหลังบ้านสำหรับที่พักและสถานที่จัดงาน การจอง ข้อความ และตัวเลขในที่เดียว ทำตามงานของแต่ละที่">
+<meta property="og:title" content="หลังบ้านที่คุณใช้"><meta property="og:description" content="ระบบหลังบ้านสำหรับที่พักและสถานที่จัดงาน การจอง ข้อความ และตัวเลขในที่เดียว ทำตามงานของแต่ละที่">
 <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600&family=Sarabun:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="tour.css">
 <script>document.documentElement.classList.add('js');
 /* ตั้งค่าของเจ้าของ: แก้ที่นี่ที่เดียว ค่าว่าง = ยังไม่เปิดใช้ */
-window.FF_CONFIG = { line: 'https://line.me/R/ti/p/@494dekfl', messenger: '', email: 'firstfeel.official@gmail.com', stats: '' };</script>
+window.FF_CONFIG = { line: 'https://line.me/R/ti/p/@494dekfl', messenger: '', email: 'firstfeel.official@gmail.com', stats: '' };
+/* ราคาแพ็กเกจ: ใส่ข้อความราคาที่นี่ เช่น 'เริ่มต้น 0,000 บาท' ค่าว่าง = แสดง ราคาตามใบเสนอ */
+window.FF_PRICES = { front_basic: '', front_full: '', back: '', partner: '' };</script>
 </head>
-<body data-page="backend">
-<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
-<header class="nav">
-  <div class="container nav__in">
-    <a class="brand" href="index.html" aria-label="First Feel สัมผัสก่อนไป หน้าแรก"><img src="assets/logo-icon.svg" alt="" width="36" height="36"><span class="brand__t"><b>First Feel</b><small>สัมผัสก่อนไป</small></span></a>
-    <nav class="nav__links" aria-label="เมนูหลัก"><a href="works.html">หน้าบ้านที่แขกเห็น</a><a href="backend.html" aria-current="page">หลังบ้านที่คุณใช้</a><a href="services.html">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อ</a></nav>
-    <a class="btn btn--primary btn--sm" href="contact.html#demo">ขอตัวอย่างฟรี</a>
-  </div>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></symbol>
+<symbol id="i-drag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+<div class="stage" aria-hidden="true"></div>
+<div class="flash" aria-hidden="true"></div>
+<header class="nav glass">
+  <a class="brand" href="index.html"><img class="brand__mark" src="assets/logo-icon.svg" alt="" width="28" height="28"><b>First Feel</b><span>สัมผัสก่อนไป</span></a>
+  <nav class="nav__links" aria-label="เมนูหลัก"><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a><a href="backend.html" aria-current="page">หลังบ้านที่คุณใช้</a><a href="services.html">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อ</a></nav>
+  <a class="btn btn--primary nav__cta" href="contact.html#c-form">ขอตัวอย่างฟรี</a>
+  <button class="round glass nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="เปิดเมนู"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<main id="main">
-<section class="pagehead"><div class="container"><h1>หลังบ้านที่คุณใช้</h1><p class="lede">ระบบรวมการจอง ข้อความจากแขก และรายงานไว้ที่เดียว ทำตามงานที่คุณใช้จริง</p></div></section>
-<section class="sec" id="mods">
-  <div class="container">
-    <h2>หลังบ้านทำอะไรให้คุณได้</h2>
-    <p class="lead works__lead">เราไม่ขายโปรแกรมสำเร็จรูป เราคุยว่าคุณทำงานกันยังไง แล้วทำระบบให้ตรงกับงานนั้น ขอบเขตและราคาตามใบเสนอ</p>
-    <ul class="cards">
-      <li><h3>ปฏิทินการจอง</h3><p>เห็นห้องว่าง วันที่จอง และมัดจำที่ได้รับในหน้าเดียว ไม่ต้องไล่ดูแชตย้อนหลัง</p></li>
-      <li><h3>กล่องข้อความรวม</h3><p>รวมข้อความจาก LINE Messenger และฟอร์ม บอกว่าแขกกดมาจากจุดไหนของหน้าบ้าน</p></li>
-      <li><h3>รายงานและตัวเลข</h3><p>กี่คนเปิดดู กดแชต นัดเข้าชม และจองจริง เปิดดูได้ตลอด แยกรายวันหรือรายเดือนก็ได้</p></li>
-      <li><h3>แก้หน้าบ้านเอง</h3><p>เปลี่ยนรูป ข้อความ และลำดับจุดได้เอง ไม่ต้องรอ</p></li>
-      <li><h3>ใบเสนอราคาและใบเสร็จ</h3><p>ออกเอกสารจากข้อมูลการจองเดียวกัน ใช้ชื่อและโลโก้ของคุณ</p></li>
-      <li><h3>งานของทีม</h3><p>บอกว่าใครต้องตอบใคร ติดตามงานที่ค้าง และเตือนเมื่อใกล้ถึงวันเข้าพักหรือวันงาน</p></li>
-    </ul>
-    <p class="note">รายการนี้เป็นตัวอย่างสิ่งที่ทำได้ เลือกเฉพาะที่คุณต้องใช้ และเพิ่มได้ภายหลัง</p>
-  </div>
+<nav class="menu glass glass--thick" id="menu" aria-label="เมนูหลัก" hidden><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a><a href="backend.html" aria-current="page">หลังบ้านที่คุณใช้</a><a href="services.html">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อ</a><a href="contact.html#c-form" class="menu__cta">ขอตัวอย่างฟรี</a></nav>
+<p class="where glass" aria-live="polite"><span id="where-n">ส่วนที่ 1</span> <b id="where-name"></b></p>
+<ol class="rail glass" aria-label="ส่วนต่างๆ ในหน้านี้"></ol>
+<div class="dock"><button class="round glass" type="button" data-sound aria-pressed="false" aria-label="เปิดเสียงบรรยากาศ"><svg aria-hidden="true"><use href="#i-sound"/></svg></button></div>
+<p class="hint glass" aria-hidden="true"><svg aria-hidden="true"><use href="#i-drag"/></svg>ลากเพื่อมองรอบตัว ปัดลงเพื่อเดินต่อ</p>
+<main>
+<section class="ch" id="c0" data-scene="wooden_lounge" data-yaw="198" data-name="หลังบ้าน">
+<div class="ch__in">
+<h1>หลังบ้านที่คุณใช้</h1>
+<p class="lede">ระบบรวมการจอง ข้อความจากลูกค้า และตัวเลขไว้ที่เดียว ทำตามงานที่คุณใช้จริง ไม่ใช่โปรแกรมสำเร็จรูป</p>
+<div class="actions"><a class="btn btn--lamp" href="#c1">ดูว่าทำอะไรได้บ้าง</a><a class="btn btn--ghost" href="works.html">ดูฝั่งหน้าบ้าน</a></div>
+</div>
 </section>
-<section class="sec sec--tint" id="dash">
-  <div class="container">
-    <h2>ตัวอย่างหน้าจอรายงาน</h2>
-    <p class="lead works__lead">หน้าจอนี้ใช้ข้อมูลสมมติเพื่อให้เห็นหน้าตา ไม่ใช่ผลจากที่พักจริง ของคุณจะแสดงตัวเลขจริงของสถานที่คุณ</p>
-    <div class="dash" role="group" aria-label="ตัวอย่างหน้าจอรายงาน ข้อมูลสมมติ">
-      <div class="dash__top"><b>ตัวเลขตอนนี้</b><span class="badge">ข้อมูลสมมติ</span></div>
-      <div class="kpis">
-        <div class="kpi"><span>คนเปิดดู</span><b>1,248</b></div>
-        <div class="kpi"><span>กดแชต</span><b>86</b></div>
-        <div class="kpi"><span>นัดเข้าชม</span><b>14</b></div>
-        <div class="kpi"><span>จองแล้ว</span><b>5</b></div>
-      </div>
-      <div class="dash__cols">
-        <div class="card">
-          <h3>คนเปิดดูรายวัน (14 วันล่าสุด)</h3>
-          <div class="bars" role="img" aria-label="กราฟแท่งจำนวนคนเปิดดูรายวัน ข้อมูลสมมติ"><i style="--v:36" title="38"></i><i style="--v:50" title="52"></i><i style="--v:45" title="47"></i><i style="--v:58" title="61"></i><i style="--v:71" title="75"></i><i style="--v:88" title="92"></i><i style="--v:84" title="88"></i><i style="--v:61" title="64"></i><i style="--v:55" title="58"></i><i style="--v:68" title="71"></i><i style="--v:79" title="83"></i><i style="--v:92" title="97"></i><i style="--v:100" title="105"></i><i style="--v:86" title="90"></i></div>
-        </div>
-        <div class="card">
-          <h3>จุดที่ดูนานที่สุด</h3>
-          <ul class="rank">
-            <li><span>สระว่ายน้ำ</span><i style="--v:92"></i><b>1 นาที 42 วิ</b></li>
-            <li><span>ห้องพักริมสวน</span><i style="--v:71"></i><b>1 นาที 18 วิ</b></li>
-            <li><span>ระเบียงสวน</span><i style="--v:48"></i><b>52 วิ</b></li>
-            <li><span>จุดชมพระอาทิตย์ตก</span><i style="--v:30"></i><b>33 วิ</b></li>
-          </ul>
-        </div>
-      </div>
-      <div class="card">
-        <h3>ข้อความแชตล่าสุด</h3>
-        <ul class="inbox">
-          <li><b>ดูสระว่ายน้ำแล้วชอบมาก เสาร์หน้าว่างไหมคะ</b><span>มาจากจุด: สระว่ายน้ำ</span></li>
-          <li><b>อยากดูห้องที่ติดสวน ราคาเท่าไหร่ครับ</b><span>มาจากจุด: ห้องพักริมสวน</span></li>
-          <li><b>จัดงานแต่ง 80 ท่านได้ไหมคะ</b><span>มาจากจุด: ระเบียงสวน</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
+<section class="ch ch--wide" id="c1" data-scene="cayley_interior" data-yaw="198" data-name="ทำอะไรได้">
+<div class="ch__in">
+<h2>หลังบ้านทำอะไรให้คุณได้</h2>
+<div class="grid2"><div class="glass"><b>กล่องข้อความสอบถาม</b><span>ฟอร์มจากหน้าบ้านเข้ากล่องเดียว บอกว่ามาจากจุดไหน</span></div><div class="glass"><b>แจ้งเตือนเข้า LINE</b><span>มีคนสอบถามเมื่อไหร่ ข้อความเด้งเข้า LINE ของคุณทันที</span></div><div class="glass"><b>ตัวเลข</b><span>กี่คนเปิดดู กี่คนกดแชต ดูได้ตลอดเวลา</span></div><div class="glass"><b>ปฏิทินห้องว่างและบันทึกการจอง</b><span>คุณบันทึกเอง ไม่รับเงินมัดจำผ่านเรา</span></div><div class="glass"><b>แก้หน้าบ้านเอง</b><span>เปลี่ยนรูป ข้อความ และลำดับจุดได้เอง</span></div><div class="glass"><b>ใบเสนอราคาและใบเสร็จ</b><span>ใช้ชื่อและโลโก้ของคุณ</span></div></div>
+<p class="note">นี่คือตัวอย่างสิ่งที่ทำได้ เลือกเฉพาะที่คุณต้องใช้ ขอบเขตและราคาตามใบเสนอ</p>
+</div>
 </section>
-<section class="sec" id="be-how">
-  <div class="container">
-    <h2>เราทำงานกับคุณยังไง</h2>
-    <ol class="steps">
-      <li><span class="n">1</span><b>คุยงานที่ทำทุกวัน</b><span>รับจองยังไง ตอบแชตยังไง เก็บเงินยังไง</span></li>
-      <li><span class="n">2</span><b>เสนอขอบเขตและราคา</b><span>เลือกเฉพาะส่วนที่ต้องใช้ ตกลงก่อนเริ่ม</span></li>
-      <li><span class="n">3</span><b>ทำและให้ลองใช้</b><span>คุณลองกับข้อมูลจริงก่อนเปิดใช้</span></li>
-      <li><span class="n">4</span><b>เปิดใช้และดูแลต่อ</b><span>แก้และเพิ่มได้ตามที่งานคุณโตขึ้น</span></li>
-    </ol>
-  </div>
+<section class="ch ch--wide" id="c2" data-scene="pool" data-yaw="180" data-name="ตัวเลข">
+<div class="ch__in">
+<h2>ตัวอย่างหน้าจอตัวเลข</h2>
+<p class="note">ข้อมูลสมมติเพื่อให้เห็นหน้าตา คนเปิดดูกับคนกดแชตนับให้เอง ส่วนนัดเข้าชมกับจองคุณบันทึกเอง</p>
+<div class="kpis"><div class="glass"><span>คนเปิดดู</span><b>1,248</b></div><div class="glass"><span>กดแชต</span><b>86</b></div><div class="glass"><span>นัดเข้าชม</span><b>14</b></div><div class="glass"><span>จองแล้ว</span><b>5</b></div></div>
+<div class="bars glass" role="img" aria-label="กราฟแท่งจำนวนคนเปิดดูรายวัน ข้อมูลสมมติ"><i style="--v:36"></i><i style="--v:50"></i><i style="--v:45"></i><i style="--v:58"></i><i style="--v:71"></i><i style="--v:88"></i><i style="--v:84"></i><i style="--v:61"></i><i style="--v:55"></i><i style="--v:68"></i><i style="--v:79"></i><i style="--v:92"></i><i style="--v:100"></i><i style="--v:86"></i></div>
+<p class="note">คนเปิดดูรายวัน 14 วันล่าสุด (ข้อมูลสมมติ)</p>
+</div>
 </section>
-<section class="next" id="next"><div class="container">
-  <h2>ลองกันเลย</h2>
-  <div class="next__cols">
-    <article><h3>ขอตัวอย่างฟรี</h3><p>ส่งชื่อสถานที่มา เราทำตัวอย่างจากรูปของคุณให้ดูก่อน ไม่มีค่าใช้จ่าย</p><a class="btn btn--primary" href="contact.html#demo">ขอตัวอย่างฟรี</a></article>
-    <article><h3>แชต LINE</h3><p>ถามราคาหรือขอดูตัวอย่างได้เลย แชตได้ทุกวัน ตลอด 24 ชั่วโมง</p><a class="btn btn--ghost" data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">แชต LINE @494dekfl</a></article>
-    <article><h3>โทรหรือส่งอีเมล</h3><p>094-796-1422 หรือ firstfeel.official@gmail.com</p><a class="btn btn--ghost" data-chat="phone" href="tel:0947961422">โทร 094-796-1422</a></article>
-  </div>
-</div></section>
+<section class="ch ch--wide" id="c3" data-scene="sundowner_overlook" data-yaw="270" data-name="แชตและจุดสนใจ">
+<div class="ch__in">
+<h2>รู้ว่าลูกค้าสนใจอะไร</h2>
+<p class="note">ข้อมูลสมมติเพื่อให้เห็นหน้าตา</p>
+<div class="two"><div class="glass"><h3>จุดที่ดูนานที่สุด</h3><ul class="rank"><li><span>สระว่ายน้ำ</span><i style="--v:92"></i><b>1 นาที 42 วิ</b></li><li><span>ห้องพักริมสวน</span><i style="--v:71"></i><b>1 นาที 18 วิ</b></li><li><span>ระเบียงสวน</span><i style="--v:48"></i><b>52 วิ</b></li></ul></div><div class="glass"><h3>ข้อความแชตล่าสุด</h3><ul class="inbox"><li><b>ดูสระว่ายน้ำแล้วชอบมาก เสาร์หน้าว่างไหมคะ</b><span>มาจากจุด สระว่ายน้ำ</span></li><li><b>อยากดูห้องที่ติดสวน ราคาเท่าไหร่ครับ</b><span>มาจากจุด ห้องพักริมสวน</span></li></ul></div></div>
+</div>
+</section>
+<section class="ch" id="c4" data-scene="treetop_balcony" data-yaw="252" data-name="ทำงานกับเรา">
+<div class="ch__in">
+<h2>เราทำงานกับคุณยังไง</h2>
+<ol class="steps"><li class="glass">1 คุยงานที่ทำทุกวัน</li><li class="glass">2 เสนอขอบเขตและราคา</li><li class="glass">3 ทำและให้ลองใช้</li><li class="glass">4 เปิดใช้และดูแลต่อ</li></ol>
+<p class="lede">เลือกเฉพาะส่วนที่ต้องใช้ ตกลงก่อนเริ่ม ลองกับข้อมูลจริงก่อนเปิดใช้ และเพิ่มได้ตามที่งานคุณโตขึ้น ซื้อคู่กับหน้าบ้านหรือแยกก็ได้ ราคาตามใบเสนอ</p>
+<div class="actions"><a class="btn btn--primary" href="contact.html#c-form"><svg aria-hidden="true"><use href="#i-chat"/></svg>คุยเรื่องหลังบ้าน</a><a class="btn btn--ghost" href="services.html">ดูแพ็กเกจ</a></div>
+</div>
+</section>
+<section class="ch" id="c-end" data-scene="lythwood_terrace" data-ambience="garden" data-yaw="325" data-name="ติดต่อ">
+<div class="ch__in">
+<h2>ติดต่อเรา</h2>
+<ul class="ways glass"><li><span>LINE</span><a data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">@494dekfl แชตได้ทุกวัน ตลอด 24 ชั่วโมง</a></li><li><span>โทร</span><a data-chat="phone" href="tel:0947961422">094-796-1422</a></li><li><span>อีเมล</span><a data-chat="email" href="mailto:firstfeel.official@gmail.com">firstfeel.official@gmail.com</a></li></ul>
+<div class="actions"><a class="btn btn--primary" href="contact.html#c-form"><svg aria-hidden="true"><use href="#i-chat"/></svg>ขอตัวอย่างฟรี</a></div>
+<p class="foot"><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a> <a href="backend.html">หลังบ้านที่คุณใช้</a> <a href="services.html">แพ็กเกจ</a> <a href="about.html">เกี่ยวกับเรา</a> <a href="contact.html">ติดต่อ</a> <a href="privacy.html">ความเป็นส่วนตัว</a></p>
+<p class="note">First Feel สัมผัสก่อนไป เป็นบริการเริ่มต้น ยังไม่จดทะเบียนนิติบุคคล ภาพในเว็บเป็นภาพตัวอย่างฟรี (CC0) จาก Poly Haven</p>
+</div>
+</section>
 </main>
-<footer class="foot">
-  <div class="container">
-    <div class="foot__grid">
-      <div class="foot__brand">
-        <a class="brand" href="index.html"><img src="assets/logo-icon.svg" alt="" width="40" height="40"><span class="brand__t"><b>First Feel</b><small>สัมผัสก่อนไป</small></span></a>
-        <p>ทำหน้าเว็บมือถือลิงก์เดียวให้ที่พักและสถานที่จัดงาน ให้คนเห็นที่ของคุณก่อนตัดสินใจมา</p>
-      </div>
-      <div><h3>บริการ</h3><ul><li><a href="services.html">แพ็กเกจและราคา</a></li><li><a href="services.html#plans">แพ็กเกจ</a></li><li><a href="works.html">หน้าบ้านที่แขกเห็น</a></li><li><a href="backend.html">หลังบ้านที่คุณใช้</a></li><li><a href="services.html#vs">เทียบกับที่ใช้อยู่</a></li></ul></div>
-      <div><h3>บริษัท</h3><ul><li><a href="about.html">เกี่ยวกับเรา</a></li><li><a href="about.html#principles">หลักที่เราทำงาน</a></li><li><a href="contact.html#faq">คำถามที่เจอบ่อย</a></li><li><a href="privacy.html">ความเป็นส่วนตัว</a></li></ul></div>
-      <div><h3>ติดต่อ</h3><ul><li><a data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">LINE @494dekfl</a></li><li><a data-chat="phone" href="tel:0947961422">094-796-1422</a></li><li><a data-chat="email" href="mailto:firstfeel.official@gmail.com">firstfeel.official@gmail.com</a></li><li>แชตได้ทุกวัน ตลอด 24 ชั่วโมง</li></ul></div>
-    </div>
-    <p class="foot__legal">First Feel สัมผัสก่อนไป เป็นบริการเริ่มต้น ยังไม่จดทะเบียนนิติบุคคล ราคาตามใบเสนอ ภาพตัวอย่างในเว็บเป็นไฟล์ CC0 จาก Poly Haven</p>
-  </div>
-</footer>
-<nav class="bar" aria-label="ติดต่อด่วน"><a class="btn btn--primary" data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">แชต LINE</a><a class="btn btn--ghost" data-chat="phone" href="tel:0947961422">โทร</a></nav>
-<script src="app.js"></script>
+<script src="assets/three.min.js"></script>
+<script src="tour.js"></script>
 </body>
 </html>

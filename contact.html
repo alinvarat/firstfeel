@@ -3,90 +3,86 @@
 <head>
 <meta charset="utf-8">
 <title>ติดต่อ First Feel</title>
-<meta name="color-scheme" content="only light">
-<meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="แชต LINE โทร หรือส่งอีเมล ขอตัวอย่างฟรี และคำถามที่เจอบ่อย">
-<meta property="og:title" content="ติดต่อ First Feel">
-<meta property="og:description" content="แชต LINE โทร หรือส่งอีเมล ขอตัวอย่างฟรี และคำถามที่เจอบ่อย">
+<meta property="og:title" content="ติดต่อ First Feel"><meta property="og:description" content="แชต LINE โทร หรือส่งอีเมล ขอตัวอย่างฟรี และคำถามที่เจอบ่อย">
 <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600&family=Sarabun:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="tour.css">
 <script>document.documentElement.classList.add('js');
 /* ตั้งค่าของเจ้าของ: แก้ที่นี่ที่เดียว ค่าว่าง = ยังไม่เปิดใช้ */
-window.FF_CONFIG = { line: 'https://line.me/R/ti/p/@494dekfl', messenger: '', email: 'firstfeel.official@gmail.com', stats: '' };</script>
+window.FF_CONFIG = { line: 'https://line.me/R/ti/p/@494dekfl', messenger: '', email: 'firstfeel.official@gmail.com', stats: '' };
+/* ราคาแพ็กเกจ: ใส่ข้อความราคาที่นี่ เช่น 'เริ่มต้น 0,000 บาท' ค่าว่าง = แสดง ราคาตามใบเสนอ */
+window.FF_PRICES = { front_basic: '', front_full: '', back: '', partner: '' };</script>
 </head>
-<body data-page="contact">
-<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
-<header class="nav">
-  <div class="container nav__in">
-    <a class="brand" href="index.html" aria-label="First Feel สัมผัสก่อนไป หน้าแรก"><img src="assets/logo-icon.svg" alt="" width="36" height="36"><span class="brand__t"><b>First Feel</b><small>สัมผัสก่อนไป</small></span></a>
-    <nav class="nav__links" aria-label="เมนูหลัก"><a href="works.html">หน้าบ้านที่แขกเห็น</a><a href="backend.html">หลังบ้านที่คุณใช้</a><a href="services.html">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html" aria-current="page">ติดต่อ</a></nav>
-    <a class="btn btn--primary btn--sm" href="contact.html#demo">ขอตัวอย่างฟรี</a>
-  </div>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></symbol>
+<symbol id="i-drag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+<div class="stage" aria-hidden="true"></div>
+<div class="flash" aria-hidden="true"></div>
+<header class="nav glass">
+  <a class="brand" href="index.html"><img class="brand__mark" src="assets/logo-icon.svg" alt="" width="28" height="28"><b>First Feel</b><span>สัมผัสก่อนไป</span></a>
+  <nav class="nav__links" aria-label="เมนูหลัก"><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a><a href="backend.html">หลังบ้านที่คุณใช้</a><a href="services.html">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html" aria-current="page">ติดต่อ</a></nav>
+  <a class="btn btn--primary nav__cta" href="contact.html#c-form">ขอตัวอย่างฟรี</a>
+  <button class="round glass nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="เปิดเมนู"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
-<main id="main">
-<section class="pagehead"><div class="container"><h1>ติดต่อเรา</h1><p class="lede">แชต LINE ได้ทุกวัน ตลอด 24 ชั่วโมง หรือส่งชื่อสถานที่มาให้เราทำตัวอย่างให้ดู</p></div></section>
-<section class="sec demo" id="demo">
-  <div class="container split">
-    <div class="contact" id="contact">
-      <h2>ส่งชื่อสถานที่มา เราทำตัวอย่างให้ดูก่อน</h2>
-      <p class="lead">แชตมาทาง LINE ได้เลย หรือกรอกฟอร์ม ระบบจะเขียนข้อความให้คุณส่ง</p>
-      <div class="chan">
-        <a class="btn btn--primary" data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">แชต LINE @494dekfl</a>
-        <img class="qr" src="assets/line-qr.svg" alt="QR code เพิ่มเพื่อน LINE @494dekfl" width="132" height="132">
-      </div>
-      <ul class="ways">
-        <li><span>โทร</span><a data-chat="phone" href="tel:0947961422">094-796-1422</a></li>
-        <li><span>อีเมล</span><a data-chat="email" href="mailto:firstfeel.official@gmail.com">firstfeel.official@gmail.com</a></li>
-        <li><span>LINE</span><b>@494dekfl แชตได้ทุกวัน ตลอด 24 ชั่วโมง</b></li>
-        <li><span>ราคา</span><b>ตามใบเสนอ ตัวอย่างฟรี</b></li>
-      </ul>
-    </div>
-    <form class="form" id="lead" novalidate>
-      <div class="field"><label for="f-name">ชื่อสถานที่</label><input id="f-name" name="name" autocomplete="organization" placeholder="เช่น ไร่ภูหมอก รีสอร์ต" required></div>
-      <div class="row2">
-        <div class="field"><label for="f-type">ประเภท</label><select id="f-type" name="type"><option>รีสอร์ตหรือสถานที่จัดงาน</option><option>โรงแรมหรือที่พัก</option><option>โครงการอสังหาฯ</option><option>คาเฟ่หรือที่เที่ยว</option><option>อื่นๆ</option></select></div>
-        <div class="field"><label for="f-area">จังหวัด</label><input id="f-area" name="area" placeholder="เช่น เชียงใหม่"></div>
-      </div>
-      <div class="field"><label for="f-link">ลิงก์เพจหรือรูปของสถานที่ (ถ้ามี)</label><input id="f-link" name="link" inputmode="url" placeholder="Facebook, Google Maps หรือเว็บไซต์"></div>
-      <button class="btn btn--primary" type="submit">เขียนข้อความให้</button>
-      <p class="note">ข้อมูลที่กรอกอยู่ในเครื่องคุณ จะไม่ถึงเราจนกว่าคุณกดส่งทาง LINE</p>
-      <p id="lead-err" role="alert" hidden>ใส่ชื่อสถานที่ก่อนนะครับ</p>
-      <div class="out" id="lead-out" hidden><pre id="lead-text"></pre><div class="actions"><button class="btn btn--primary" type="button" id="lead-copy">คัดลอกข้อความ</button><a class="btn btn--ghost" id="lead-line" href="contact.html#demo" hidden>เปิด LINE</a><span id="lead-copied" role="status"></span></div></div>
-    </form>
+<nav class="menu glass glass--thick" id="menu" aria-label="เมนูหลัก" hidden><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a><a href="backend.html">หลังบ้านที่คุณใช้</a><a href="services.html">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html" aria-current="page">ติดต่อ</a><a href="contact.html#c-form" class="menu__cta">ขอตัวอย่างฟรี</a></nav>
+<p class="where glass" aria-live="polite"><span id="where-n">ส่วนที่ 1</span> <b id="where-name"></b></p>
+<ol class="rail glass" aria-label="ส่วนต่างๆ ในหน้านี้"></ol>
+<div class="dock"><button class="round glass" type="button" data-sound aria-pressed="false" aria-label="เปิดเสียงบรรยากาศ"><svg aria-hidden="true"><use href="#i-sound"/></svg></button></div>
+<p class="hint glass" aria-hidden="true"><svg aria-hidden="true"><use href="#i-drag"/></svg>ลากเพื่อมองรอบตัว ปัดลงเพื่อเดินต่อ</p>
+<main>
+<section class="ch" id="c0" data-scene="lythwood_terrace" data-yaw="325" data-name="ติดต่อ">
+<div class="ch__in">
+<h1>ติดต่อเรา</h1>
+<p class="lede">แชต LINE ได้ทุกวัน ตลอด 24 ชั่วโมง หรือส่งชื่อสถานที่มาให้เราทำตัวอย่างให้ดู ไม่มีค่าใช้จ่าย</p>
+<ul class="ways glass"><li><span>LINE</span><a data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">@494dekfl แชตได้ทุกวัน ตลอด 24 ชั่วโมง</a></li><li><span>โทร</span><a data-chat="phone" href="tel:0947961422">094-796-1422</a></li><li><span>อีเมล</span><a data-chat="email" href="mailto:firstfeel.official@gmail.com">firstfeel.official@gmail.com</a></li></ul>
+<div class="actions"><a class="btn btn--primary" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener" data-chat="line"><svg aria-hidden="true"><use href="#i-chat"/></svg>แชต LINE @494dekfl</a><a class="btn btn--ghost" href="#c-form">กรอกฟอร์ม</a></div>
+</div>
+</section>
+<section class="ch" id="c-form" data-scene="lythwood_terrace" data-yaw="205" data-name="ส่งชื่อสถานที่">
+<div class="ch__in">
+<h2>ส่งชื่อสถานที่มา เราทำตัวอย่างให้ดูก่อน</h2>
+<form class="form glass glass--thick" id="lead" novalidate>
+  <div class="field"><label for="f-name">ชื่อสถานที่</label><input id="f-name" name="name" autocomplete="organization" placeholder="เช่น ไร่ภูหมอก รีสอร์ต" required></div>
+  <div class="row2">
+    <div class="field"><label for="f-type">ประเภท</label><select id="f-type" name="type"><option>รีสอร์ตหรือสถานที่จัดงาน</option><option>โรงแรมหรือที่พัก</option><option>โครงการอสังหาฯ</option><option>คาเฟ่หรือที่เที่ยว</option><option>อื่นๆ</option></select></div>
+    <div class="field"><label for="f-area">จังหวัด</label><input id="f-area" name="area" placeholder="เช่น เชียงใหม่"></div>
   </div>
-</section><section class="sec sec--tint" id="faq">
-  <div class="container split">
-    <h2>คำถามที่เจอบ่อย</h2>
-    <div class="faq">
-      <details><summary>คนที่เปิดดูต้องลงแอปไหม</summary><p>ไม่ต้อง เปิดจากลิงก์หรือ QR บนมือถือได้เลย ทั้งใน LINE Facebook และเบราว์เซอร์</p></details>
-      <details><summary>ใช้รูปเดิมที่มีอยู่ได้ไหม</summary><p>ได้ อย่างน้อย 8 รูป เช่น ห้อง ห้องน้ำ ภายนอก ถ้าอยากได้ภาพ 360 องศาด้วย เรานัดไปถ่ายเพิ่มได้</p></details>
-      <details><summary>ใช้เวลานานแค่ไหน</summary><p>ขึ้นกับจำนวนจุดและการถ่ายเพิ่ม เราแจ้งกำหนดส่งในใบเสนอ</p></details>
-      <details><summary>รับประกันยอดจองไหม</summary><p>ไม่รับประกัน ยอดจองขึ้นกับราคา ฤดูกาล และการตอบแชต เราวัดจำนวนคนกดแชตให้ดูแทน</p></details>
-      <details><summary>รูปและเสียงเป็นของใคร</summary><p>รูป เสียง ชื่อ และโลโก้ที่คุณส่งมายังเป็นของคุณ เราใช้เฉพาะทำงานนี้</p></details>
-      <details><summary>เก็บข้อมูลของคนที่เปิดดูไหม</summary><p>นับเฉพาะจำนวนการเปิดดูและการกดปุ่ม ไม่เก็บชื่อหรือเบอร์ รายละเอียดอยู่ในหน้า <a href="privacy.html">ความเป็นส่วนตัว</a></p></details>
-      <details><summary>ต้องมี LINE OA ไหม</summary><p>ไม่จำเป็น ใช้ LINE ส่วนตัว Messenger หรือเบอร์โทรเป็นปุ่มได้</p></details>
-      <details><summary>แก้ไขหลังส่งมอบได้ไหม</summary><p>ได้ แจ้งในแชต ขอบเขตและจำนวนรอบระบุในใบเสนอ</p></details>
-    </div>
-  </div>
-</section></main>
-<footer class="foot">
-  <div class="container">
-    <div class="foot__grid">
-      <div class="foot__brand">
-        <a class="brand" href="index.html"><img src="assets/logo-icon.svg" alt="" width="40" height="40"><span class="brand__t"><b>First Feel</b><small>สัมผัสก่อนไป</small></span></a>
-        <p>ทำหน้าเว็บมือถือลิงก์เดียวให้ที่พักและสถานที่จัดงาน ให้คนเห็นที่ของคุณก่อนตัดสินใจมา</p>
-      </div>
-      <div><h3>บริการ</h3><ul><li><a href="services.html">แพ็กเกจและราคา</a></li><li><a href="services.html#plans">แพ็กเกจ</a></li><li><a href="works.html">หน้าบ้านที่แขกเห็น</a></li><li><a href="backend.html">หลังบ้านที่คุณใช้</a></li><li><a href="services.html#vs">เทียบกับที่ใช้อยู่</a></li></ul></div>
-      <div><h3>บริษัท</h3><ul><li><a href="about.html">เกี่ยวกับเรา</a></li><li><a href="about.html#principles">หลักที่เราทำงาน</a></li><li><a href="contact.html#faq">คำถามที่เจอบ่อย</a></li><li><a href="privacy.html">ความเป็นส่วนตัว</a></li></ul></div>
-      <div><h3>ติดต่อ</h3><ul><li><a data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">LINE @494dekfl</a></li><li><a data-chat="phone" href="tel:0947961422">094-796-1422</a></li><li><a data-chat="email" href="mailto:firstfeel.official@gmail.com">firstfeel.official@gmail.com</a></li><li>แชตได้ทุกวัน ตลอด 24 ชั่วโมง</li></ul></div>
-    </div>
-    <p class="foot__legal">First Feel สัมผัสก่อนไป เป็นบริการเริ่มต้น ยังไม่จดทะเบียนนิติบุคคล ราคาตามใบเสนอ ภาพตัวอย่างในเว็บเป็นไฟล์ CC0 จาก Poly Haven</p>
-  </div>
-</footer>
-<nav class="bar" aria-label="ติดต่อด่วน"><a class="btn btn--primary" data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">แชต LINE</a><a class="btn btn--ghost" data-chat="phone" href="tel:0947961422">โทร</a></nav>
-<script src="app.js"></script>
+  <div class="field"><label for="f-link">ลิงก์เพจหรือรูปของสถานที่ (ถ้ามี)</label><input id="f-link" name="link" inputmode="url" placeholder="Facebook, Google Maps หรือเว็บไซต์"></div>
+  <button class="btn btn--primary" type="submit"><svg aria-hidden="true"><use href="#i-chat"/></svg>เขียนข้อความให้</button>
+  <p class="privnote">ข้อมูลที่กรอกอยู่ในเครื่องคุณ จะไม่ถึงเราจนกว่าคุณกดส่งทาง LINE <a href="privacy.html">ความเป็นส่วนตัว</a></p>
+  <p id="lead-err" role="alert" hidden>ใส่ชื่อสถานที่ก่อนนะครับ</p>
+  <div class="out" id="lead-out" hidden><pre id="lead-text"></pre><div class="actions"><button class="btn btn--primary" type="button" id="lead-copy">คัดลอกข้อความ</button><a class="btn btn--lamp" id="lead-line" href="#c-form" hidden>เปิด LINE</a><span id="lead-copied" role="status"></span></div></div>
+</form>
+</div>
+</section>
+<section class="ch" id="c2" data-scene="cayley_lookout" data-yaw="252" data-name="คำถามที่เจอบ่อย">
+<div class="ch__in">
+<h2>คำถามที่เจอบ่อย</h2>
+<div class="faq glass">
+<details><summary>คนที่เปิดดูต้องลงแอปไหม</summary><p>ไม่ต้อง เปิดจากลิงก์หรือ QR บนมือถือได้เลย ทั้งใน LINE Facebook และเบราว์เซอร์</p></details>
+<details><summary>ใช้รูปเดิมที่มีอยู่ได้ไหม</summary><p>ได้ อย่างน้อย 8 รูป เช่น ห้อง ห้องน้ำ ภายนอก ถ้าอยากได้ภาพ 360 องศาด้วย เรานัดไปถ่ายเพิ่มได้</p></details>
+<details><summary>ใช้เวลานานแค่ไหน</summary><p>ขึ้นกับจำนวนจุดและการถ่ายเพิ่ม เราแจ้งกำหนดส่งในใบเสนอ</p></details>
+<details><summary>รับประกันยอดจองไหม</summary><p>ไม่รับประกัน ยอดจองขึ้นกับราคา ฤดูกาล และการตอบแชต เราวัดจำนวนคนกดแชตให้ดูแทน</p></details>
+<details><summary>รูปและเสียงเป็นของใคร</summary><p>รูป เสียง ชื่อ และโลโก้ที่คุณส่งมายังเป็นของคุณ เราใช้เฉพาะทำงานนี้</p></details>
+<details><summary>เก็บข้อมูลของคนที่เปิดดูไหม</summary><p>นับเฉพาะจำนวนการเปิดดูและการกดปุ่ม ไม่เก็บชื่อหรือเบอร์ รายละเอียดอยู่ในหน้า <a href="privacy.html">ความเป็นส่วนตัว</a></p></details>
+<details><summary>ต้องมี LINE OA ไหม</summary><p>ไม่จำเป็น ใช้ LINE ส่วนตัว Messenger หรือเบอร์โทรเป็นปุ่มได้</p></details>
+<details><summary>ระบบหลังบ้านต่างจากหน้าบ้านยังไง</summary><p>หน้าบ้านคือหน้าที่ลูกค้าเปิดดู หลังบ้านคือระบบที่คุณใช้จัดการการจอง ข้อความ และตัวเลข ซื้อแยกหรือรวมกันได้</p></details>
+<details><summary>แก้ไขหลังส่งมอบได้ไหม</summary><p>ได้ แจ้งในแชต ขอบเขตและจำนวนรอบระบุในใบเสนอ</p></details>
+</div>
+<p class="foot"><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a> <a href="backend.html">หลังบ้านที่คุณใช้</a> <a href="services.html">แพ็กเกจ</a> <a href="about.html">เกี่ยวกับเรา</a> <a href="contact.html">ติดต่อ</a> <a href="privacy.html">ความเป็นส่วนตัว</a></p>
+<p class="note">First Feel สัมผัสก่อนไป เป็นบริการเริ่มต้น ยังไม่จดทะเบียนนิติบุคคล ภาพในเว็บเป็นภาพตัวอย่างฟรี (CC0) จาก Poly Haven</p>
+</div>
+</section>
+</main>
+<script src="assets/three.min.js"></script>
+<script src="tour.js"></script>
 </body>
 </html>
