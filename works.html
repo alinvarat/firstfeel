@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>หน้าบ้านที่ลูกค้าเห็น</title>
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="ตัวอย่างหน้าบ้านเต็มจอ แยกตามประเภทที่พัก ที่พักเล็ก รีสอร์ต โรงแรม สถานที่จัดงานแต่ง คาเฟ่ โครงการอสังหาฯ">
-<meta property="og:title" content="หน้าบ้านที่ลูกค้าเห็น"><meta property="og:description" content="ตัวอย่างหน้าบ้านเต็มจอ แยกตามประเภทที่พัก ที่พักเล็ก รีสอร์ต โรงแรม สถานที่จัดงานแต่ง คาเฟ่ โครงการอสังหาฯ">
+<meta name="description" content="ตัวอย่างหน้าบ้านเต็มจอ แยกตามประเภท ที่พักเล็ก รีสอร์ต โรงแรม สถานที่จัดงานแต่ง คาเฟ่ โครงการอสังหาฯ แคมป์ปิ้ง ฟาร์มสเตย์ สปา">
+<meta property="og:title" content="หน้าบ้านที่ลูกค้าเห็น"><meta property="og:description" content="ตัวอย่างหน้าบ้านเต็มจอ แยกตามประเภท ที่พักเล็ก รีสอร์ต โรงแรม สถานที่จัดงานแต่ง คาเฟ่ โครงการอสังหาฯ แคมป์ปิ้ง ฟาร์มสเตย์ สปา">
 <link rel="icon" type="image/svg+xml" href="assets/logo-icon.svg"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600&family=Sarabun:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="tour.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
 <script>document.documentElement.classList.add('js');
 /* ตั้งค่าของเจ้าของ: แก้ที่นี่ที่เดียว ค่าว่าง = ยังไม่เปิดใช้ */
 window.FF_CONFIG = { line: 'https://line.me/R/ti/p/@494dekfl', messenger: '', email: 'firstfeel.official@gmail.com', stats: '' };
@@ -17,133 +19,42 @@ window.FF_CONFIG = { line: 'https://line.me/R/ti/p/@494dekfl', messenger: '', em
 window.FF_PRICES = { front_basic: '', front_full: '', back: '', partner: '' };</script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></symbol>
-<symbol id="i-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></symbol>
-<symbol id="i-drag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-</svg>
-<div class="stage" aria-hidden="true"></div>
-<div class="flash" aria-hidden="true"></div>
-<header class="nav glass">
-  <a class="brand" href="index.html"><img class="brand__mark" src="assets/logo-icon.svg" alt="" width="28" height="28"><b>First Feel</b><span>สัมผัสก่อนไป</span></a>
-  <nav class="nav__links" aria-label="เมนูหลัก"><a href="works.html" aria-current="page">หน้าบ้านที่ลูกค้าเห็น</a><a href="backend.html">หลังบ้านที่คุณใช้</a><a href="services.html">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อ</a></nav>
-  <a class="btn btn--primary nav__cta" href="contact.html#c-form">ขอตัวอย่างฟรี</a>
-  <button class="round glass nav__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="เปิดเมนู"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header class="nav">
+  <div class="container nav__in">
+    <a class="brand" href="index.html" aria-label="First Feel สัมผัสก่อนไป หน้าแรก"><img src="assets/logo-icon.svg" alt="" width="36" height="36"><span class="brand__t"><b>First Feel</b><small>สัมผัสก่อนไป</small></span></a>
+    <nav class="nav__links" aria-label="เมนูหลัก"><a href="works.html" aria-current="page">หน้าบ้านที่ลูกค้าเห็น</a><a href="backend.html">หลังบ้านที่คุณใช้</a><a href="services.html">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อ</a></nav>
+    <a class="btn btn--primary btn--sm" href="contact.html#form">ขอตัวอย่างฟรี</a>
+  </div>
 </header>
-<nav class="menu glass glass--thick" id="menu" aria-label="เมนูหลัก" hidden><a href="works.html" aria-current="page">หน้าบ้านที่ลูกค้าเห็น</a><a href="backend.html">หลังบ้านที่คุณใช้</a><a href="services.html">แพ็กเกจ</a><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อ</a><a href="contact.html#c-form" class="menu__cta">ขอตัวอย่างฟรี</a></nav>
-<p class="where glass" aria-live="polite"><span id="where-n">ส่วนที่ 1</span> <b id="where-name"></b></p>
-<ol class="rail glass" aria-label="ส่วนต่างๆ ในหน้านี้"></ol>
-<div class="dock"><button class="round glass" type="button" data-sound aria-pressed="false" aria-label="เปิดเสียงบรรยากาศ"><svg aria-hidden="true"><use href="#i-sound"/></svg></button></div>
-<p class="hint glass" aria-hidden="true"><svg aria-hidden="true"><use href="#i-drag"/></svg>ลากเพื่อมองรอบตัว ปัดลงเพื่อเดินต่อ</p>
-<main>
-<section class="ch" id="c0" data-scene="lythwood_terrace" data-yaw="205" data-name="หน้าบ้าน">
-<div class="ch__in">
-<h1>หน้าบ้านที่ลูกค้าเห็น</h1>
-<p class="lede">ตัวอย่างหน้าเว็บที่ลูกค้าเปิดดูบนมือถือ แยกตามประเภทที่พัก แต่ละแบบมีสี เสียง และช่องข้อมูลที่ต่างกันตามสถานที่ เลือกด้านล่างแล้วกดเปิดดูเต็มจอ</p>
-<div class="actions"><a class="btn btn--lamp" href="#c1">เลือกตัวอย่าง</a><a class="btn btn--ghost" href="backend.html">ดูฝั่งหลังบ้าน</a></div>
-</div>
-</section>
-<section class="ch" id="c1" data-scene="cabin" data-ambience="room" data-yaw="0" data-name="ที่พักเล็กและโฮมสเตย์">
-<div class="ch__in">
-<h2>ที่พักเล็กและโฮมสเตย์</h2>
-<p class="lede">เดินดูห้อง ระเบียง และวิว ก่อนจอง</p>
-<div class="chips"><span class="chip glass">ห้องพัก</span><span class="chip glass">ระเบียง</span><span class="chip glass">วิว</span></div>
-<div class="actions"><a class="btn btn--lamp" href="sample-homestay.html">เปิดดูเต็มจอ</a><a class="btn btn--ghost" href="contact.html#c-form">ขอแบบนี้ให้สถานที่ฉัน</a></div>
-<p class="note">ตัวอย่างที่เราทำเอง ใช้ภาพฟรีจาก Poly Haven ไม่ใช่สถานที่จริง</p>
-</div>
-</section>
-<section class="ch" id="c2" data-scene="lythwood_terrace" data-ambience="garden" data-yaw="205" data-name="รีสอร์ต">
-<div class="ch__in">
-<h2>รีสอร์ต</h2>
-<p class="lede">สวน สระ ห้องอาหาร และห้องพักในหน้าเดียว</p>
-<div class="chips"><span class="chip glass">ห้องพัก</span><span class="chip glass">สระว่ายน้ำ</span><span class="chip glass">ห้องอาหาร</span></div>
-<div class="actions"><a class="btn btn--lamp" href="sample-resort.html">เปิดดูเต็มจอ</a><a class="btn btn--ghost" href="contact.html#c-form">ขอแบบนี้ให้สถานที่ฉัน</a></div>
-<p class="note">ตัวอย่างที่เราทำเอง ใช้ภาพฟรีจาก Poly Haven ไม่ใช่สถานที่จริง</p>
-</div>
-</section>
-<section class="ch" id="c3" data-scene="hotel_room" data-ambience="room" data-yaw="270" data-name="โรงแรม">
-<div class="ch__in">
-<h2>โรงแรม</h2>
-<p class="lede">ดูห้องพัก ห้องน้ำ และห้องประชุมก่อนจอง</p>
-<div class="chips"><span class="chip glass">ห้องพัก</span><span class="chip glass">ห้องประชุม</span><span class="chip glass">ที่จอดรถ</span></div>
-<div class="actions"><a class="btn btn--lamp" href="sample-hotel.html">เปิดดูเต็มจอ</a><a class="btn btn--ghost" href="contact.html#c-form">ขอแบบนี้ให้สถานที่ฉัน</a></div>
-<p class="note">ตัวอย่างที่เราทำเอง ใช้ภาพฟรีจาก Poly Haven ไม่ใช่สถานที่จริง</p>
-</div>
-</section>
-<section class="ch" id="c4" data-scene="pergola_walkway" data-ambience="garden" data-yaw="45" data-name="สถานที่จัดงานแต่ง">
-<div class="ch__in">
-<h2>สถานที่จัดงานแต่ง</h2>
-<p class="lede">เดินจากทางเข้าถึงลานพิธี ห้องเลี้ยง และจุดถ่ายรูป</p>
-<div class="chips"><span class="chip glass">ลานพิธี</span><span class="chip glass">ห้องเลี้ยง</span><span class="chip glass">จุดถ่ายรูป</span></div>
-<div class="actions"><a class="btn btn--lamp" href="sample-wedding.html">เปิดดูเต็มจอ</a><a class="btn btn--ghost" href="contact.html#c-form">ขอแบบนี้ให้สถานที่ฉัน</a></div>
-<p class="note">ตัวอย่างที่เราทำเอง ใช้ภาพฟรีจาก Poly Haven ไม่ใช่สถานที่จริง</p>
-</div>
-</section>
-<section class="ch" id="c5" data-scene="bush_restaurant" data-ambience="room" data-yaw="135" data-name="คาเฟ่และร้านอาหาร">
-<div class="ch__in">
-<h2>คาเฟ่และร้านอาหาร</h2>
-<p class="lede">ดูบรรยากาศร้านและที่นั่งก่อนขับมา</p>
-<div class="chips"><span class="chip glass">ที่นั่งในร้าน</span><span class="chip glass">ที่นั่งนอกร้าน</span><span class="chip glass">เวลาเปิดปิด</span></div>
-<div class="actions"><a class="btn btn--lamp" href="sample-cafe.html">เปิดดูเต็มจอ</a><a class="btn btn--ghost" href="contact.html#c-form">ขอแบบนี้ให้สถานที่ฉัน</a></div>
-<p class="note">ตัวอย่างที่เราทำเอง ใช้ภาพฟรีจาก Poly Haven ไม่ใช่สถานที่จริง</p>
-</div>
-</section>
-<section class="ch" id="c6" data-scene="hotel_room" data-ambience="room" data-yaw="270" data-name="โครงการและอสังหาฯ">
-<div class="ch__in">
-<h2>โครงการและอสังหาฯ</h2>
-<p class="lede">เดินดูห้องนอน ห้องน้ำ และพื้นที่ส่วนกลางก่อนนัดชม</p>
-<div class="chips"><span class="chip glass">ห้องนอน</span><span class="chip glass">พื้นที่ส่วนกลาง</span><span class="chip glass">ติดต่อฝ่ายขาย</span></div>
-<div class="actions"><a class="btn btn--lamp" href="sample-estate.html">เปิดดูเต็มจอ</a><a class="btn btn--ghost" href="contact.html#c-form">ขอแบบนี้ให้สถานที่ฉัน</a></div>
-<p class="note">ตัวอย่างที่เราทำเอง ใช้ภาพฟรีจาก Poly Haven ไม่ใช่สถานที่จริง</p>
-</div>
-</section>
-<section class="ch" id="c7" data-scene="sabie_tent" data-ambience="sea" data-yaw="45" data-name="แคมป์ปิ้งและกลามปิ้ง">
-<div class="ch__in">
-<h2>แคมป์ปิ้งและกลามปิ้ง</h2>
-<p class="lede">ดูลานกาง จุดชมวิว และพื้นที่ส่วนกลางก่อนจอง</p>
-<div class="chips"><span class="chip glass">ลานกางเต็นท์</span><span class="chip glass">จุดชมวิว</span><span class="chip glass">ครัวส่วนกลาง</span></div>
-<div class="actions"><a class="btn btn--lamp" href="sample-camp.html">เปิดดูเต็มจอ</a><a class="btn btn--ghost" href="contact.html#c-form">ขอแบบนี้ให้สถานที่ฉัน</a></div>
-<p class="note">ตัวอย่างที่เราทำเอง ใช้ภาพฟรีจาก Poly Haven ไม่ใช่สถานที่จริง</p>
-</div>
-</section>
-<section class="ch" id="c8" data-scene="sunset_meadow_path" data-ambience="garden" data-yaw="180" data-name="ฟาร์มสเตย์และไร่">
-<div class="ch__in">
-<h2>ฟาร์มสเตย์และไร่</h2>
-<p class="lede">เดินดูไร่ สวน และบ้านพักก่อนนัดมาเยี่ยม</p>
-<div class="chips"><span class="chip glass">สวนและไร่</span><span class="chip glass">บ้านพัก</span><span class="chip glass">จุดนั่งพัก</span></div>
-<div class="actions"><a class="btn btn--lamp" href="sample-farm.html">เปิดดูเต็มจอ</a><a class="btn btn--ghost" href="contact.html#c-form">ขอแบบนี้ให้สถานที่ฉัน</a></div>
-<p class="note">ตัวอย่างที่เราทำเอง ใช้ภาพฟรีจาก Poly Haven ไม่ใช่สถานที่จริง</p>
-</div>
-</section>
-<section class="ch" id="c9" data-scene="pool" data-ambience="water" data-yaw="180" data-name="สปาและเฮลท์รีสอร์ต">
-<div class="ch__in">
-<h2>สปาและเฮลท์รีสอร์ต</h2>
-<p class="lede">ดูห้องพัก สระ และมุมพักผ่อนก่อนจอง</p>
-<div class="chips"><span class="chip glass">ห้องทรีตเมนต์</span><span class="chip glass">สระ</span><span class="chip glass">มุมพักผ่อน</span></div>
-<div class="actions"><a class="btn btn--lamp" href="sample-spa.html">เปิดดูเต็มจอ</a><a class="btn btn--ghost" href="contact.html#c-form">ขอแบบนี้ให้สถานที่ฉัน</a></div>
-<p class="note">ตัวอย่างที่เราทำเอง ใช้ภาพฟรีจาก Poly Haven ไม่ใช่สถานที่จริง</p>
-</div>
-</section>
-<section class="ch" id="c10" data-scene="cayley_interior" data-yaw="198" data-name="ของจริงของคุณ">
-<div class="ch__in">
-<h2>งานจริงใช้ของที่คุณ</h2>
-<p class="lede">ตัวอย่างทั้งหมดเราทำเองจากภาพฟรี ส่วนงานจริงเราใช้รูป เสียง และข้อมูลของสถานที่คุณ และจะไม่เอาขึ้นเว็บนี้จนกว่าคุณอนุญาต</p>
-<div class="actions"><a class="btn btn--primary" href="contact.html#c-form"><svg aria-hidden="true"><use href="#i-chat"/></svg>ขอตัวอย่างฟรี</a><a class="btn btn--ghost" href="services.html">ดูแพ็กเกจ</a></div>
-</div>
-</section>
-<section class="ch" id="c-end" data-scene="lythwood_terrace" data-ambience="garden" data-yaw="325" data-name="ติดต่อ">
-<div class="ch__in">
-<h2>ติดต่อเรา</h2>
-<ul class="ways glass"><li><span>LINE</span><a data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">@494dekfl แชตได้ทุกวัน ตลอด 24 ชั่วโมง</a></li><li><span>โทร</span><a data-chat="phone" href="tel:0947961422">094-796-1422</a></li><li><span>อีเมล</span><a data-chat="email" href="mailto:firstfeel.official@gmail.com">firstfeel.official@gmail.com</a></li></ul>
-<div class="actions"><a class="btn btn--primary" href="contact.html#c-form"><svg aria-hidden="true"><use href="#i-chat"/></svg>ขอตัวอย่างฟรี</a></div>
-<p class="foot"><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a> <a href="backend.html">หลังบ้านที่คุณใช้</a> <a href="services.html">แพ็กเกจ</a> <a href="about.html">เกี่ยวกับเรา</a> <a href="contact.html">ติดต่อ</a> <a href="privacy.html">ความเป็นส่วนตัว</a></p>
-<p class="note">First Feel สัมผัสก่อนไป เป็นบริการเริ่มต้น ยังไม่จดทะเบียนนิติบุคคล ภาพในเว็บเป็นภาพตัวอย่างฟรี (CC0) จาก Poly Haven</p>
-</div>
-</section>
+<main id="main">
+<section class="pagehead"><div class="container"><h1>หน้าบ้านที่ลูกค้าเห็น</h1><p class="lede">ตัวอย่างหน้าเว็บที่ลูกค้าเปิดดูบนมือถือ แยกตามประเภทธุรกิจ กดเปิดดูเต็มจอแล้วเดินดูทีละจุดได้เลย</p></div></section>
+<section class="sec" id="samples"><div class="container"><h2>เลือกประเภทที่ใกล้กับสถานที่ของคุณ</h2><ul class="samples"><li><a href="sample-homestay.html"><img src="assets/view/s_homestay.jpg" alt="" loading="lazy" width="1200" height="900"><b>ที่พักเล็กและโฮมสเตย์</b><span>เดินดูห้อง ระเบียง และวิว ก่อนจอง</span></a></li><li><a href="sample-resort.html"><img src="assets/view/s_resort.jpg" alt="" loading="lazy" width="1200" height="900"><b>รีสอร์ต</b><span>สวน สระ ห้องอาหาร และห้องพักในหน้าเดียว</span></a></li><li><a href="sample-hotel.html"><img src="assets/view/s_hotel.jpg" alt="" loading="lazy" width="1200" height="900"><b>โรงแรม</b><span>ดูห้องพัก ห้องน้ำ และห้องประชุมก่อนจอง</span></a></li><li><a href="sample-wedding.html"><img src="assets/view/s_wedding.jpg" alt="" loading="lazy" width="1200" height="900"><b>สถานที่จัดงานแต่ง</b><span>ทางเข้า ลานพิธี ห้องเลี้ยง และจุดถ่ายรูป</span></a></li><li><a href="sample-cafe.html"><img src="assets/view/s_cafe.jpg" alt="" loading="lazy" width="1200" height="900"><b>คาเฟ่และร้านอาหาร</b><span>ดูบรรยากาศร้านและที่นั่งก่อนขับมา</span></a></li><li><a href="sample-estate.html"><img src="assets/view/s_estate.jpg" alt="" loading="lazy" width="1200" height="900"><b>โครงการและอสังหาฯ</b><span>เดินดูห้องและพื้นที่ส่วนกลางก่อนนัดชม</span></a></li><li><a href="sample-camp.html"><img src="assets/view/s_camp.jpg" alt="" loading="lazy" width="1200" height="900"><b>แคมป์ปิ้งและกลามปิ้ง</b><span>ลานกาง จุดชมวิว และพื้นที่ส่วนกลาง</span></a></li><li><a href="sample-farm.html"><img src="assets/view/s_farm.jpg" alt="" loading="lazy" width="1200" height="900"><b>ฟาร์มสเตย์และไร่</b><span>เดินดูไร่ สวน และบ้านพัก</span></a></li><li><a href="sample-spa.html"><img src="assets/view/s_spa.jpg" alt="" loading="lazy" width="1200" height="900"><b>สปาและเฮลท์รีสอร์ต</b><span>ห้องพัก สระ และมุมพักผ่อน</span></a></li></ul><ul class="worknotes"><li>ตัวอย่างทั้งหมดเราทำเองจากภาพฟรี (CC0) ของ Poly Haven ไม่ใช่สถานที่จริง และข้อความในตัวอย่างเป็นข้อความสมมติ</li><li>งานจริงเราใช้รูป เสียง และข้อมูลของสถานที่คุณ และจะไม่เอาขึ้นเว็บนี้จนกว่าคุณอนุญาต</li><li>ฝั่งที่คุณใช้จัดการ ดูได้ที่ <a href="backend.html">หลังบ้านที่คุณใช้</a></li></ul></div></section>
+<section class="next" id="next"><div class="container">
+  <h2>ขั้นต่อไป</h2>
+  <div class="next__cols">
+    <article><h3>ขอตัวอย่างฟรี</h3><p>ส่งชื่อสถานที่มา เราทำตัวอย่างจากรูปของคุณให้ดูก่อน ไม่มีค่าใช้จ่าย</p><a class="btn btn--primary" href="contact.html#form">ขอตัวอย่างฟรี</a></article>
+    <article><h3>แชต LINE</h3><p>ถามราคาหรือขอดูตัวอย่างได้เลย แชตได้ทุกวัน ตลอด 24 ชั่วโมง</p><a class="btn btn--ghost" data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">แชต LINE @494dekfl</a></article>
+    <article><h3>โทรหรือส่งอีเมล</h3><p>094-796-1422 หรือ firstfeel.official@gmail.com</p><a class="btn btn--ghost" data-chat="phone" href="tel:0947961422">โทร 094-796-1422</a></article>
+  </div>
+</div></section>
 </main>
-<script src="assets/three.min.js"></script>
-<script src="tour.js"></script>
+<footer class="foot">
+  <div class="container">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="brand" href="index.html"><img src="assets/logo-icon.svg" alt="" width="40" height="40"><span class="brand__t"><b>First Feel</b><small>สัมผัสก่อนไป</small></span></a>
+        <p>ทำหน้าเว็บมือถือให้ลูกค้าได้สัมผัสที่พักและสถานที่จัดงานก่อนมาถึงจริง และรับทำระบบหลังบ้านให้เจ้าของจัดการการจองและข้อความ</p>
+      </div>
+      <div><h3>บริการ</h3><ul><li><a href="works.html">หน้าบ้านที่ลูกค้าเห็น</a></li><li><a href="backend.html">หลังบ้านที่คุณใช้</a></li><li><a href="services.html">แพ็กเกจและราคา</a></li></ul></div>
+      <div><h3>ตัวอย่างงาน</h3><ul><li><a href="sample-homestay.html">ที่พักเล็กและโฮมสเตย์</a></li><li><a href="sample-resort.html">รีสอร์ต</a></li><li><a href="sample-hotel.html">โรงแรม</a></li><li><a href="sample-wedding.html">สถานที่จัดงานแต่ง</a></li><li><a href="sample-cafe.html">คาเฟ่และร้านอาหาร</a></li><li><a href="works.html">ดูทั้งหมด</a></li></ul></div>
+      <div><h3>บริษัท</h3><ul><li><a href="about.html">เกี่ยวกับเรา</a></li><li><a href="contact.html#faq">คำถามที่เจอบ่อย</a></li><li><a href="privacy.html">ความเป็นส่วนตัว</a></li></ul></div>
+      <div><h3>ติดต่อ</h3><ul><li><a data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">LINE @494dekfl</a></li><li><a data-chat="phone" href="tel:0947961422">094-796-1422</a></li><li><a data-chat="email" href="mailto:firstfeel.official@gmail.com">firstfeel.official@gmail.com</a></li><li>แชตได้ทุกวัน ตลอด 24 ชั่วโมง</li></ul></div>
+    </div>
+    <p class="foot__legal">First Feel สัมผัสก่อนไป เป็นบริการเริ่มต้น ยังไม่จดทะเบียนนิติบุคคล ราคาตามใบเสนอ ภาพในเว็บเป็นภาพตัวอย่างฟรี (CC0) จาก Poly Haven ไม่ใช่สถานที่จริง</p>
+  </div>
+</footer>
+<nav class="bar" aria-label="ติดต่อด่วน"><a class="btn btn--primary" data-chat="line" href="https://line.me/R/ti/p/@494dekfl" target="_blank" rel="noopener">แชต LINE</a><a class="btn btn--ghost" data-chat="phone" href="tel:0947961422">โทร</a></nav>
+<script src="site.js"></script>
 </body>
 </html>
